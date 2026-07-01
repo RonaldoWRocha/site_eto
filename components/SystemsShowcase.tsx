@@ -1,0 +1,99 @@
+import Image from "next/image";
+import { ArrowRight, LockKeyhole } from "lucide-react";
+import { Reveal } from "./Reveal";
+import { SecretariaMockup, TelemetryMockup } from "./Mockups";
+
+const projects = [
+  {
+    title: "Norte",
+    label: "Case privado • Telemetria",
+    description:
+      "Sistema de telemetria criado sobre a base da Trucks para centralizar frota, mapa, veículos, motoristas, alertas, relatórios e integrações operacionais.",
+    stack: "Next.js • Node.js",
+    privateCase: true,
+    visual: "telemetry"
+  },
+  {
+    title: "SecretarIA",
+    label: "Projeto pessoal • SaaS",
+    description:
+      "Solução para negócios com alto volume de agendamentos via WhatsApp, usando IA, n8n e Evolution API para dar mais tempo ao dono do negócio.",
+    stack: "n8n • Agentes de IA • Evolution API",
+    privateCase: false,
+    visual: "secretaria"
+  },
+  {
+    title: "Canal ÉTO",
+    label: "Conteúdo • YouTube",
+    description:
+      "Canal de vídeos sobre reflexões, tecnologia e desenvolvimento pessoal, conectado à presença digital do portfólio.",
+    stack: "YouTube • Conteúdo • Estratégia",
+    privateCase: false,
+    visual: "youtube"
+  }
+];
+
+export function SystemsShowcase() {
+  return (
+    <section id="portfolio" className="section-border py-16 lg:py-20">
+      <div className="container-page">
+        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-5 text-techBlue">Portfólio</p>
+            <h2 className="font-serif-display text-4xl leading-tight text-ivory sm:text-5xl xl:text-6xl">
+              Projetos que mostram execução real.
+            </h2>
+            <p className="mt-5 text-base leading-8 text-muted">
+              Uma seleção enxuta do que faço: sistemas operacionais, produtos digitais, automações e conteúdo.
+            </p>
+          </div>
+          <a href="#contato" className="inline-flex items-center gap-2 text-sm font-medium text-techBlue transition hover:text-ivory">
+            Conversar sobre um projeto <ArrowRight size={16} />
+          </a>
+        </Reveal>
+
+        <div className="mt-10 grid gap-6 xl:grid-cols-3">
+          {projects.map((item, index) => (
+            <Reveal key={item.title} delay={index * 0.05}>
+              <article className="card-surface group flex h-full flex-col overflow-hidden p-5">
+                <div className="overflow-hidden rounded-2xl border border-white/8 bg-black/60">
+                  {item.visual === "telemetry" ? (
+                    <TelemetryMockup compact />
+                  ) : item.visual === "secretaria" ? (
+                    <SecretariaMockup compact />
+                  ) : (
+                    <Image
+                      src="/images/youtube-studio.png"
+                      alt="Canal ÉTO no YouTube"
+                      width={1400}
+                      height={788}
+                      className="h-[240px] w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.02]"
+                    />
+                  )}
+                </div>
+
+                <div className="mt-5 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-techBlue">{item.label}</p>
+                    {item.privateCase ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.025] px-2 py-1 text-[10px] text-muted">
+                        <LockKeyhole size={11} /> mockup ilustrativo
+                      </span>
+                    ) : null}
+                  </div>
+                  <h3 className="mt-3 font-serif-display text-3xl text-ivory">{item.title}</h3>
+                  <p className="mt-4 text-sm leading-7 text-muted">{item.description}</p>
+                  <p className="mt-4 text-xs uppercase tracking-[0.16em] text-ivory/55">{item.stack}</p>
+                </div>
+
+                <a href="#contato" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-techBlue transition hover:text-ivory">
+                  Ver projeto <ArrowRight size={15} />
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
