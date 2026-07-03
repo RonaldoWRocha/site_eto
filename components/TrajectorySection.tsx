@@ -7,35 +7,49 @@ const timeline = [
     company: "Cristal Embalagens",
     role: "Aprendiz TI / Estagiário",
     description:
-      "Apoio em TI, atendimento de chamados, suporte interno e auxílio em rotinas utilizando ERP Protheus."
+      "Apoio ao desenvolvimento de novas rotinas utilizando o ERP Protheus, atendimento de chamados e suporte aos problemas mais simples do setor."
   },
   {
     period: "2017 — 2018",
     company: "SEO Sistemas",
-    role: "Desenvolvedor Delphi",
+    role: "Desenvolvedor Delphi 7",
     description:
-      "Manutenção de código e desenvolvimento de projetos em Delphi 7, fortalecendo base lógica e visão de sistemas."
+      "Desenvolvimento de projetos em Delphi 7, manutenção e evolução de códigos legados."
   },
   {
     period: "2018 — 2022",
     company: "Matiola Alimentos",
-    role: "Desenvolvedor / TI",
+    role: "Desenvolvedor Sênior",
     description:
-      "Coordenação de projetos, planejamento, implantação no TOTVS Protheus, documentação técnica e portais em PHP."
+      "Coordenação de projetos de TI, planejamento e implementação no TOTVS Protheus, documentação funcional e técnica e portais em PHP."
   },
   {
-    period: "2022 — hoje",
+    period: "2022 — fev. 2024",
     company: "Freelancer / Produtos digitais",
-    role: "Desenvolvedor e criador de soluções",
+    role: "Desenvolvedor Full Stack",
     description:
-      "Criação de sistemas web, sites, dashboards, automações, integrações, produtos próprios e soluções sob medida."
+      "Desenvolvimento de sites, sistemas web, automações, integrações com APIs e fluxos com n8n para diferentes clientes."
+  },
+  {
+    period: "fev. 2024 — ago. 2024",
+    company: "Cristal Embalagens",
+    role: "Analista de Sistemas",
+    description:
+      "Suporte e evolução de processos internos e sistemas da empresa, com apoio técnico e melhorias voltadas à operação."
   },
   {
     period: "ago. 2024 — fev. 2026",
     company: "Transportadora Peregrina",
-    role: "Desenvolvedor Sênior",
+    role: "Desenvolvedor Sênior Python e n8n",
     description:
-      "Desenvolvimento de soluções em Python e n8n, com foco em automações, integrações e processos internos."
+      "Desenvolvimento de soluções internas com Python e automações com n8n, integrando processos e melhorando fluxos operacionais."
+  },
+  {
+    period: "fev. 2026 — hoje",
+    company: "Freelancer / Produtos digitais",
+    role: "Desenvolvedor Full Stack",
+    description:
+      "Criação de sistemas web, sites, dashboards, automações, integrações, produtos próprios e soluções sob medida."
   }
 ];
 
@@ -55,7 +69,7 @@ const educationCards = [
   {
     title: "Base técnica ampla",
     description:
-      "PHP, JavaScript, Python, MySQL, Node.js, WordPress, Laravel, Delphi, AdvPL, Protheus e APIs.",
+      "Python, JavaScript, PHP, Next.js/React, n8n, APIs, WordPress, Supabase/PostgreSQL, MySQL, Docker e automação.",
     icon: Code2
   }
 ];
@@ -72,6 +86,9 @@ const stack = [
   "Delphi",
   "AdvPL",
   "TOTVS Protheus",
+  "Next.js / React",
+  "Supabase / PostgreSQL",
+  "Docker",
   "APIs",
   "Banco de dados",
   "Automação",
@@ -97,7 +114,7 @@ export function TrajectorySection() {
           </p>
         </Reveal>
 
-        <div className="mt-9 grid gap-5 sm:mt-10 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-9 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {timeline.map((item, index) => (
             <Reveal key={item.company} delay={index * 0.05}>
               <article className="card-surface relative h-full overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-techBlue/35">
