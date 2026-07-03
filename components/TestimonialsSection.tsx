@@ -48,7 +48,7 @@ const testimonials = [
 
 export function TestimonialsSection() {
   return (
-    <section id="relatos" className="section-border py-16 lg:py-20">
+    <section id="relatos" className="section-border py-14 sm:py-16 lg:py-20">
       <div className="container-page">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -62,10 +62,10 @@ export function TestimonialsSection() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-9 grid gap-5 sm:mt-10 md:grid-cols-2 xl:grid-cols-3">
           {testimonials.map((item, index) => (
             <Reveal key={item.project} delay={index * 0.04}>
-              <article className="card-surface group flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-techBlue/35">
+              <article className="card-surface group flex h-full min-w-0 flex-col p-5 transition duration-300 hover:-translate-y-1 hover:border-techBlue/35 sm:p-6">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex gap-1 text-[#F6B83B]" aria-label={`Avaliação ${item.rating}`}>
                     {Array.from({ length: 5 }).map((_, starIndex) => (
@@ -77,7 +77,7 @@ export function TestimonialsSection() {
                   </span>
                 </div>
 
-                <blockquote className="mt-6 flex-1 text-base leading-8 text-ivory/90">
+                <blockquote className="mt-5 flex-1 text-sm leading-7 text-ivory/90 sm:mt-6 sm:text-base sm:leading-8">
                   “{item.quote}”
                 </blockquote>
 

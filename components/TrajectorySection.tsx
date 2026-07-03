@@ -74,9 +74,9 @@ const stack = [
 
 export function TrajectorySection() {
   return (
-    <section id="trajetoria" className="section-border py-16 lg:py-20">
+    <section id="trajetoria" className="section-border py-14 sm:py-16 lg:py-20">
       <div className="container-page">
-        <Reveal className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+        <Reveal className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
           <div>
             <p className="eyebrow mb-5 text-techBlue">Trajetória</p>
             <h2 className="font-serif-display text-4xl leading-tight text-ivory sm:text-5xl xl:text-6xl">
@@ -90,7 +90,7 @@ export function TrajectorySection() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-4">
+        <div className="mt-9 grid gap-5 sm:mt-10 sm:grid-cols-2 xl:grid-cols-4">
           {timeline.map((item, index) => (
             <Reveal key={item.company} delay={index * 0.05}>
               <article className="card-surface relative h-full overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-techBlue/35">
@@ -128,7 +128,7 @@ export function TrajectorySection() {
                 solução. Cursos, documentação, prática e projetos reais fizeram parte da minha evolução.
               </p>
 
-              <div className="mt-7 grid gap-4 sm:grid-cols-3">
+              <div className="mt-7 grid gap-4 md:grid-cols-3">
                 {educationCards.map(({ title, description, icon: Icon }, index) => (
                   <div
                     key={title}

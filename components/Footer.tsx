@@ -13,7 +13,7 @@ const navigation = [
 export function Footer() {
   return (
     <footer className="section-border pt-12">
-      <div className="container-page grid gap-10 pb-10 md:grid-cols-[0.95fr_1fr_1fr] md:items-end">
+      <div className="container-page grid gap-8 pb-10 sm:gap-10 md:grid-cols-[0.95fr_1fr_1fr] md:items-end">
         <div>
           <img src="/images/eto-logo.svg" alt="ÉTO" className="h-12 w-auto object-contain" />
           <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
@@ -21,7 +21,7 @@ export function Footer() {
           </p>
         </div>
 
-        <nav className="grid gap-2 text-sm text-muted md:justify-self-center">
+        <nav className="grid grid-cols-2 gap-2 text-sm text-muted sm:grid-cols-3 md:grid-cols-1 md:justify-self-center">
           {navigation.map(([item, href]) => (
             <a key={item} href={href} className="transition hover:text-ivory">
               {item}

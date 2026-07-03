@@ -90,7 +90,7 @@ export function VideosSection() {
   }, []);
 
   return (
-    <section id="youtube" className="section-border py-16 lg:py-20">
+    <section id="youtube" className="section-border py-14 sm:py-16 lg:py-20">
       <div className="container-page">
         <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -108,7 +108,7 @@ export function VideosSection() {
           </a>
         </Reveal>
 
-        <div className="mt-10 rounded-[2rem] border border-white/8 bg-[linear-gradient(180deg,rgba(7,13,24,0.98),rgba(4,6,10,0.96))] p-6 shadow-soft sm:p-8">
+        <div className="mt-9 rounded-[1.25rem] border border-white/8 bg-[linear-gradient(180deg,rgba(7,13,24,0.98),rgba(4,6,10,0.96))] p-4 shadow-soft sm:mt-10 sm:rounded-[2rem] sm:p-8">
           <div className="mb-6 flex flex-wrap items-center gap-3 text-xs text-muted">
             <span className="rounded-full border border-techBlue/30 bg-techBlue/10 px-3 py-1 text-techBlue">
               Integração YouTube ativa
@@ -116,7 +116,7 @@ export function VideosSection() {
             <span>{usingFallback ? "Usando cards de reserva. Verifique o .env.local se os vídeos reais não aparecerem." : "Atualizado automaticamente pela API do YouTube"}</span>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {videos.map((video, index) => (
               <Reveal key={video.id} delay={index * 0.04}>
                 <a

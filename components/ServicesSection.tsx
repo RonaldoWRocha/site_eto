@@ -30,7 +30,7 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="servicos" className="section-border py-16 lg:py-20">
+    <section id="servicos" className="section-border py-14 sm:py-16 lg:py-20">
       <div className="container-page">
         <Reveal className="max-w-2xl">
           <p className="eyebrow mb-5 text-techBlue">Serviços</p>
@@ -43,10 +43,10 @@ export function ServicesSection() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-9 grid gap-5 sm:mt-10 sm:grid-cols-2 xl:grid-cols-4">
           {services.map(({ title, description, icon: Icon }, index) => (
             <Reveal key={title} delay={index * 0.05}>
-              <div className="card-surface h-full p-6">
+              <div className="card-surface h-full p-5 sm:p-6">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-techBlue/25 bg-techBlue/8 text-techBlue">
                   <Icon size={22} />
                 </span>

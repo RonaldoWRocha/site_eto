@@ -35,15 +35,15 @@ const projects = [
 
 export function SystemsShowcase() {
   return (
-    <section id="portfolio" className="section-border py-16 lg:py-20">
+    <section id="portfolio" className="section-border py-14 sm:py-16 lg:py-20">
       <div className="container-page">
-        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow mb-5 text-techBlue">Portfólio</p>
+            <p className="eyebrow mb-4 text-techBlue sm:mb-5">Portfólio</p>
             <h2 className="font-serif-display text-4xl leading-tight text-ivory sm:text-5xl xl:text-6xl">
               Projetos que mostram execução real.
             </h2>
-            <p className="mt-5 text-base leading-8 text-muted">
+            <p className="mt-4 text-sm leading-7 text-muted sm:mt-5 sm:text-base sm:leading-8">
               Uma seleção enxuta do que faço: sistemas operacionais, produtos digitais, automações e conteúdo.
             </p>
           </div>
@@ -52,10 +52,10 @@ export function SystemsShowcase() {
           </a>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 xl:grid-cols-3">
+        <div className="mt-9 grid gap-5 sm:mt-10 lg:grid-cols-3">
           {projects.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.05}>
-              <article className="card-surface group flex h-full flex-col overflow-hidden p-5">
+              <article className="card-surface group flex h-full min-w-0 flex-col overflow-hidden p-4 sm:p-5">
                 <div className="overflow-hidden rounded-2xl border border-white/8 bg-black/60">
                   {item.visual === "telemetry" ? (
                     <TelemetryMockup compact />
@@ -67,14 +67,14 @@ export function SystemsShowcase() {
                       alt="Canal ÉTO no YouTube"
                       width={1400}
                       height={788}
-                      className="h-[240px] w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.02]"
+                      className="h-[180px] w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.02] sm:h-[240px]"
                     />
                   )}
                 </div>
 
                 <div className="mt-5 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-techBlue">{item.label}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-techBlue">{item.label}</p>
                     {item.privateCase ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.025] px-2 py-1 text-[10px] text-muted">
                         <LockKeyhole size={11} /> mockup ilustrativo
