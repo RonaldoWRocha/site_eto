@@ -29,6 +29,13 @@ const timeline = [
     role: "Desenvolvedor e criador de soluções",
     description:
       "Criação de sistemas web, sites, dashboards, automações, integrações, produtos próprios e soluções sob medida."
+  },
+  {
+    period: "ago. 2024 — fev. 2026",
+    company: "Transportadora Peregrina",
+    role: "Desenvolvedor Sênior",
+    description:
+      "Desenvolvimento de soluções em Python e n8n, com foco em automações, integrações e processos internos."
   }
 ];
 
@@ -90,7 +97,7 @@ export function TrajectorySection() {
           </p>
         </Reveal>
 
-        <div className="mt-9 grid gap-5 sm:mt-10 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-9 grid gap-5 sm:mt-10 sm:grid-cols-2 xl:grid-cols-5">
           {timeline.map((item, index) => (
             <Reveal key={item.company} delay={index * 0.05}>
               <article className="card-surface relative h-full overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-techBlue/35">
