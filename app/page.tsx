@@ -7,7 +7,7 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { TrajectorySection } from "@/components/TrajectorySection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { SystemsShowcase } from "@/components/SystemsShowcase";
-import { VideosSection } from "@/components/VideosSection";
+import { LeadFlowSection } from "@/components/LeadFlowSection";
 
 export default function Home() {
   return (
@@ -20,7 +20,7 @@ export default function Home() {
         <AboutSection />
         <TrajectorySection />
         <TestimonialsSection />
-        <VideosSection />
+        <LeadFlowSection />
         <ContactCTA />
       </main>
       <Footer />

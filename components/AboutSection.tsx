@@ -77,10 +77,10 @@ export function AboutSection() {
                 <p className="text-xs uppercase tracking-[0.18em] text-techBlue">Presença digital</p>
                 <p className="mt-3 text-sm leading-7 text-muted">
                   Este site é o meu portfólio em <span className="text-ivory">etorocha.com.br</span>: um espaço para apresentar sistemas,
-                  serviços, trajetória e integração com os vídeos do canal.
+                  serviços, trajetória e produtos digitais construídos para uso real.
                 </p>
-                <a href="#youtube" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-techBlue transition hover:text-ivory">
-                  Ver YouTube <ArrowUpRight size={15} />
+                <a href="#leadflow" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-techBlue transition hover:text-ivory">
+                  Conhecer o LeadFlow <ArrowUpRight size={15} />
                 </a>
               </div>
             </div>

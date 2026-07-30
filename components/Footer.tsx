@@ -1,4 +1,4 @@
-import { Github, Globe, Mail, MessageCircle, Youtube } from "lucide-react";
+import { Github, Globe, Mail, MessageCircle, Sparkles } from "lucide-react";
 
 const navigation = [
   ["Início", "#inicio"],
@@ -7,7 +7,7 @@ const navigation = [
   ["Sobre", "#sobre"],
   ["Trajetória", "#trajetoria"],
   ["Relatos", "#relatos"],
-  ["YouTube", "#youtube"]
+  ["LeadFlow", "#leadflow"]
 ];
 
 export function Footer() {
@@ -43,7 +43,7 @@ export function Footer() {
           </div>
           <div className="mt-5 flex gap-3">
             {[
-              [Youtube, "YouTube", "https://www.youtube.com/channel/UCtGm1YeKDFpiu2e_XYy1ldw"],
+              [Sparkles, "LeadFlow", "https://leadflow.etorocha.com.br"],
               [Github, "GitHub", "https://github.com/RonaldoWRocha"]
             ].map(([Icon, label, href]) => (
               <a

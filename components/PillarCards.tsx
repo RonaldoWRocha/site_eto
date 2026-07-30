@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowRight, BriefcaseBusiness, Boxes, PlayCircle, Rocket } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Boxes, Sparkles, Rocket } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 type Pillar = {
@@ -23,10 +23,10 @@ const pillars: Pillar[] = [
     href: "#freelas"
   },
   {
-    title: "Vídeos",
-    text: "Conteúdo sobre tecnologia, produtividade, reflexões e construção de projetos.",
-    icon: PlayCircle,
-    href: "#videos"
+    title: "LeadFlow",
+    text: "Captação, organização e acompanhamento comercial em um produto próprio.",
+    icon: Sparkles,
+    href: "#leadflow"
   },
   {
     title: "Projetos",

@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Éto Rocha | Portfólio, sistemas e produtos digitais",
   description:
-    "Portfólio de Éto Rocha: sistemas sob medida, produtos digitais, automações, trajetória profissional e integração com YouTube.",
+    "Portfólio de Éto Rocha: sistemas sob medida, produtos digitais, automações, trajetória profissional e produtos como o LeadFlow.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

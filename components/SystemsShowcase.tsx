@@ -35,14 +35,14 @@ const projects = [
     href: "#contato"
   },
   {
-    title: "Canal ÉTO",
-    label: "Conteúdo • YouTube",
+    title: "LeadFlow",
+    label: "Produto próprio • SaaS",
     description:
-      "Canal de vídeos sobre reflexões, tecnologia e desenvolvimento pessoal, conectado à presença digital do portfólio.",
-    stack: "YouTube • Conteúdo • Estratégia",
+      "Plataforma de prospecção para captar empresas, validar contatos e acompanhar oportunidades do primeiro contato ao fechamento.",
+    stack: "FastAPI • Supabase • Automação",
     privateCase: false,
-    visual: "youtube",
-    href: "#youtube"
+    visual: "leadflow",
+    href: "https://leadflow.etorocha.com.br"
   }
 ];
 
@@ -83,13 +83,19 @@ export function SystemsShowcase() {
                       className="h-[180px] w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.02] sm:h-[240px]"
                     />
                   ) : (
-                    <Image
-                      src="/images/youtube-studio.png"
-                      alt="Canal ÉTO no YouTube"
-                      width={1400}
-                      height={788}
-                      className="h-[180px] w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.02] sm:h-[240px]"
-                    />
+                    <div className="h-[180px] bg-[radial-gradient(circle_at_80%_15%,rgba(139,92,246,.45),transparent_32%),linear-gradient(145deg,#101a2b,#080c15)] p-4 sm:h-[240px]">
+                      <div className="flex h-full overflow-hidden rounded-xl border border-white/10 bg-[#f7f8fc] shadow-2xl">
+                        <aside className="w-[28%] bg-[#111b2b] p-3">
+                          <strong className="text-[9px] text-white">lead<span className="text-violet-400">flow</span></strong>
+                          <div className="mt-5 grid gap-2">{["Visão geral","Leads","Follow-ups","Listas"].map((label,index)=><span key={label} className={`rounded px-2 py-1 text-[5px] ${index===0?"bg-white/10 text-white":"text-slate-500"}`}>{label}</span>)}</div>
+                        </aside>
+                        <div className="flex-1 p-3 text-[#1b2535]">
+                          <div className="flex items-center justify-between"><b className="text-[8px]">Visão geral</b><span className="rounded bg-violet-600 px-2 py-1 text-[5px] text-white">+ Captar</span></div>
+                          <div className="mt-3 grid grid-cols-3 gap-2">{["248","12","18%"].map((value)=><span key={value} className="rounded border border-slate-200 bg-white p-2 text-[8px] font-bold">{value}<small className="mt-1 block text-[4px] font-normal text-slate-400">métrica</small></span>)}</div>
+                          <div className="mt-2 flex h-[58%] items-end justify-around rounded border border-slate-200 bg-white px-3 pb-3"><i className="h-[70%] w-3 bg-violet-500"/><i className="h-[52%] w-3 bg-violet-400"/><i className="h-[36%] w-3 bg-violet-300"/><i className="h-[20%] w-3 bg-violet-200"/></div>
+                        </div>
+                      </div>
+                    </div>
                   )}
                 </div>
 

@@ -9,7 +9,7 @@ const navItems = [
   ["Serviços", "#servicos"],
   ["Trajetória", "#trajetoria"],
   ["Relatos", "#relatos"],
-  ["YouTube", "#youtube"]
+  ["LeadFlow", "#leadflow"]
 ];
 
 export function Header() {
