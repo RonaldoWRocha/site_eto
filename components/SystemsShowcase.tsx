@@ -48,7 +48,7 @@ const projects = [
 
 export function SystemsShowcase() {
   return (
-    <section id="portfolio" className="section-border py-14 sm:py-16 lg:py-20">
+    <section id="projetos" className="section-border py-16 sm:py-20 lg:py-28">
       <div className="container-page">
         <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">

@@ -1,81 +1,67 @@
-import { ArrowRight, Layers3, PlayCircle, Sparkles, Workflow } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Sparkles } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SecretariaMockup, TelemetryMockup } from "./Mockups";
 
-const highlights = [
-  ["Sistemas", "Produtos robustos e escaláveis", Layers3],
-  ["Processo", "Clareza do briefing à entrega", Workflow],
-  ["Conteúdo", "Presença digital com propósito", PlayCircle],
-  ["Impacto", "Tecnologia aplicada ao resultado", Sparkles]
-];
+const whatsapp =
+  "https://wa.me/5548998328004?text=Ol%C3%A1%2C%20%C3%89to.%20Tenho%20um%20processo%20na%20minha%20empresa%20que%20gostaria%20de%20transformar%20em%20uma%20aplica%C3%A7%C3%A3o%20ou%20automatizar.%20Podemos%20conversar%3F";
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden pt-24 pb-12 sm:pt-28 lg:pb-18">
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_20%,rgba(29,104,255,0.18),transparent_22%),radial-gradient(circle_at_76%_18%,rgba(37,99,235,0.22),transparent_28%),linear-gradient(180deg,#040812_0%,#05070d_55%,#050505_100%)]" />
-      <div className="absolute inset-0 -z-10 opacity-[0.18] [background-image:linear-gradient(rgba(88,133,255,0.09)_1px,transparent_1px),linear-gradient(90deg,rgba(88,133,255,0.08)_1px,transparent_1px)] [background-size:44px_44px]" />
+    <section id="inicio" className="relative overflow-hidden pb-14 pt-32 sm:pt-36 lg:min-h-[820px] lg:pb-20 lg:pt-40">
+      <div className="absolute inset-0 -z-30 bg-[#030711]" />
+      <div className="absolute -left-48 top-0 -z-20 h-[620px] w-[620px] rounded-full bg-blue-700/20 blur-[140px]" />
+      <div className="absolute -right-40 top-12 -z-20 h-[680px] w-[680px] rounded-full bg-cyan-500/[0.10] blur-[150px]" />
+      <div className="hero-grid absolute inset-0 -z-10 opacity-40" />
 
-      <div className="container-page grid items-center gap-9 lg:grid-cols-[0.88fr_1.12fr]">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow mb-5 text-techBlue sm:mb-6">Portfólio • Sistemas • Serviços</p>
-          <h1 className="font-serif-display text-[clamp(3.4rem,17vw,8rem)] leading-[0.9] text-ivory">
-            Éto Rocha
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[1.02fr_.98fr]">
+        <Reveal className="max-w-3xl">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/[0.07] px-4 py-2 text-xs font-semibold text-blue-200">
+            <Sparkles size={14} /> Tecnologia desenhada para a sua operação
+          </div>
+          <h1 className="max-w-4xl font-serif-display text-[clamp(3.15rem,8vw,6.7rem)] leading-[0.94] text-white">
+            Sua operação, mais <span className="text-gradient">simples e inteligente.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-[clamp(1.08rem,6vw,1.9rem)] leading-tight text-ivory/92 sm:mt-6">
-            Transformo ideias em produtos digitais que resolvem problemas reais.
-          </p>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:mt-6 sm:text-base sm:leading-8">
-            Desenvolvimento web, sistemas sob medida, automações, dashboards e presença digital.
-            Tudo com clareza, estratégia e foco em resultado.
+          <p className="mt-7 max-w-2xl text-lg leading-8 text-white/68 sm:text-xl sm:leading-9">
+            Desenvolvo <strong className="font-medium text-white">aplicações sob medida e automações</strong> para reduzir tarefas manuais, conectar processos e dar mais controle ao seu negócio.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:gap-4">
-            <a href="#portfolio" className="primary-button inline-flex h-13 items-center justify-center gap-3 px-6 text-sm font-semibold sm:h-14 sm:px-8">
-              Ver portfólio <ArrowRight size={17} />
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href={whatsapp} target="_blank" rel="noreferrer" className="primary-button inline-flex h-14 items-center justify-center gap-3 px-7 text-sm font-semibold">
+              <MessageCircle size={18} /> Conversar sobre meu projeto
             </a>
-            <a href="https://wa.me/5548998328004" target="_blank" rel="noreferrer" className="outline-button inline-flex h-13 items-center justify-center gap-3 px-6 text-sm font-semibold sm:h-14 sm:px-8">
-              Falar comigo
+            <a href="#projetos" className="outline-button inline-flex h-14 items-center justify-center gap-3 px-7 text-sm font-semibold">
+              Ver projetos <ArrowRight size={17} />
             </a>
+          </div>
+
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/55">
+            {["Atendimento direto", "Escopo transparente", "Solução pensada para uso real"].map((item) => (
+              <span key={item} className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-blue-400" />{item}</span>
+            ))}
           </div>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <div className="relative grid gap-4 sm:gap-5 lg:min-h-[540px]">
-            <div className="absolute inset-x-[8%] top-6 hidden h-64 rounded-full bg-techBlue/14 blur-3xl lg:block" />
-            <div className="relative z-10 lg:absolute lg:right-0 lg:top-0 lg:w-[74%] lg:rotate-1">
-              <TelemetryMockup />
-            </div>
-            <div className="relative z-20 lg:absolute lg:bottom-0 lg:left-0 lg:w-[56%] lg:-rotate-1">
-              <SecretariaMockup compact />
-            </div>
-            <div className="relative z-30 rounded-2xl border border-white/10 bg-black/35 p-5 backdrop-blur-md lg:absolute lg:bottom-10 lg:right-10 lg:max-w-[260px]">
-              <p className="eyebrow text-techBlue">Foco</p>
-              <p className="mt-3 text-sm leading-7 text-ivory/86">
-                Portfólio e serviços com prioridade em contato, confiança e projetos reais.
-              </p>
-            </div>
+        <Reveal delay={0.08} className="relative mx-auto w-full max-w-2xl lg:min-h-[560px]">
+          <div className="absolute inset-[12%] rounded-full bg-blue-500/20 blur-[90px]" />
+          <div className="relative z-10 lg:absolute lg:right-0 lg:top-0 lg:w-[88%] lg:rotate-1"><TelemetryMockup /></div>
+          <div className="relative z-20 mt-5 w-[82%] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[62%] lg:-rotate-2"><SecretariaMockup compact /></div>
+          <div className="glass-chip absolute bottom-8 right-0 z-30 hidden p-4 lg:block">
+            <p className="text-xs uppercase tracking-[.18em] text-blue-300">Resultado</p>
+            <p className="mt-2 max-w-[190px] text-sm leading-6 text-white/75">Menos tarefas repetitivas. Mais visibilidade para decidir.</p>
           </div>
         </Reveal>
       </div>
 
-      <div className="container-page mt-9 grid gap-4 sm:mt-10 sm:grid-cols-2 xl:grid-cols-4">
-        {highlights.map(([title, text, Icon], index) => {
-          const CurrentIcon = Icon as typeof Layers3;
-          return (
-            <Reveal key={title as string} delay={index * 0.04}>
-              <div className="card-surface flex h-full items-start gap-4 p-5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-techBlue/25 bg-techBlue/8 text-techBlue">
-                  <CurrentIcon size={20} />
-                </span>
-                <div>
-                  <h3 className="text-lg text-ivory">{title as string}</h3>
-                  <p className="mt-1 text-sm leading-6 text-muted">{text as string}</p>
-                </div>
-              </div>
-            </Reveal>
-          );
-        })}
-      </div>
+      <Reveal className="container-page mt-14 lg:mt-20">
+        <div className="grid overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] sm:grid-cols-3">
+          {[["+10 anos", "construindo soluções"], ["+50 projetos", "entre sistemas e automações"], ["Ponta a ponta", "da ideia à implantação"]].map(([value, label]) => (
+            <div key={value} className="border-white/[0.08] p-5 text-center sm:border-r sm:last:border-r-0">
+              <strong className="font-serif-display text-2xl text-white sm:text-3xl">{value}</strong>
+              <p className="mt-1 text-xs uppercase tracking-[.13em] text-white/45">{label}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

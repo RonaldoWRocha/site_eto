@@ -3,11 +3,10 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { ProcessSection } from "@/components/ProcessSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { TrajectorySection } from "@/components/TrajectorySection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { SystemsShowcase } from "@/components/SystemsShowcase";
-import { LeadFlowSection } from "@/components/LeadFlowSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 
 export default function Home() {
   return (
@@ -15,12 +14,11 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <SystemsShowcase />
         <ServicesSection />
-        <AboutSection />
-        <TrajectorySection />
+        <SystemsShowcase />
+        <ProcessSection />
         <TestimonialsSection />
-        <LeadFlowSection />
+        <AboutSection />
         <ContactCTA />
       </main>
       <Footer />

@@ -63,7 +63,7 @@ export function TestimonialsSection() {
         </Reveal>
 
         <div className="mt-9 grid gap-5 sm:mt-10 md:grid-cols-2 xl:grid-cols-3">
-          {testimonials.map((item, index) => (
+          {testimonials.filter((item) => item.period !== "cancelado").map((item, index) => (
             <Reveal key={item.project} delay={index * 0.04}>
               <article className="card-surface group flex h-full min-w-0 flex-col p-5 transition duration-300 hover:-translate-y-1 hover:border-techBlue/35 sm:p-6">
                 <div className="flex items-center justify-between gap-4">
