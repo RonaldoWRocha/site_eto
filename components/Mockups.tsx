@@ -107,3 +107,41 @@ export function SecretariaMockup({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
+
+
+export function OperationsMockup({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="relative w-full overflow-hidden rounded-[1.15rem] border border-white/10 bg-[#070d18] shadow-soft sm:rounded-[1.4rem]">
+      <div className="flex items-center justify-between gap-3 border-b border-white/8 px-3 py-3 sm:px-4">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-300" />
+          <span className="truncate text-[11px] font-semibold text-ivory sm:text-xs">Operação • Gestão</span>
+        </div>
+        <span className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[9px] uppercase tracking-[.1em] text-white/40">hoje</span>
+      </div>
+      <div className={`${compact ? "p-3 sm:p-4" : "p-4 sm:p-5"}`}>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {[['Abastecimentos','24','+ 8,4%'],['Jornadas','18','12 ativas'],['Financeiro','R$ 42k','mês atual']].map(([label,value,note]) => (
+            <div key={label} className="rounded-xl border border-white/8 bg-white/[0.025] p-3">
+              <p className="text-[9px] text-white/35 sm:text-[10px]">{label}</p>
+              <strong className="mt-2 block text-sm text-white sm:text-lg">{value}</strong>
+              <p className="mt-1 text-[8px] text-cyan-300/75 sm:text-[9px]">{note}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 overflow-hidden rounded-xl border border-white/8 bg-[#09111d]">
+          <div className="grid grid-cols-[1.2fr_.8fr_.8fr] border-b border-white/8 px-3 py-2 font-mono text-[8px] uppercase tracking-[.11em] text-white/25">
+            <span>motorista</span><span>status</span><span>ação</span>
+          </div>
+          {[['João Silva','Em jornada','07:42'],['Carlos Souza','Finalizada','18:05'],['Marcos Lima','Em jornada','08:10']].map(([name,status,time], i) => (
+            <div key={name} className="grid grid-cols-[1.2fr_.8fr_.8fr] items-center border-b border-white/[0.05] px-3 py-2.5 text-[9px] last:border-0 sm:text-[10px]">
+              <span className="text-white/70">{name}</span>
+              <span className={i === 1 ? 'text-white/35' : 'text-emerald-300'}>{status}</span>
+              <span className="text-white/35">{time}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

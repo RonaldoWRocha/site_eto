@@ -21,7 +21,7 @@ export function AboutSection() {
 
         <Reveal delay={0.08}>
           <p className="eyebrow text-techBlue">Quem estará no seu projeto</p>
-          <h2 className="mt-5 max-w-3xl font-serif-display text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">Tecnologia é o meio. Uma operação melhor é o objetivo.</h2>
+          <h2 className="mt-5 max-w-3xl font-serif-display text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">Eu não começo pelo código. Começo entendendo como a operação funciona.</h2>
           <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
             Há mais de 10 anos transformo problemas de negócio em sistemas que funcionam no dia a dia. Uno visão de produto, desenvolvimento e automação para entregar soluções claras, confiáveis e agradáveis de usar.
           </p>

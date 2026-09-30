@@ -25,10 +25,10 @@ export function ServicesSection() {
         <Reveal className="grid gap-6 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
             <p className="eyebrow text-techBlue">Como eu posso ajudar</p>
-            <h2 className="mt-5 font-serif-display text-4xl leading-[1.04] text-white sm:text-5xl lg:text-6xl">Tecnologia que se adapta ao seu negócio.</h2>
+            <h2 className="mt-5 font-serif-display text-4xl leading-[1.04] text-white sm:text-5xl lg:text-6xl">Do processo manual ao sistema que sua operação precisava.</h2>
           </div>
           <p className="max-w-2xl text-base leading-8 text-muted lg:justify-self-end lg:text-lg">
-            Quando planilhas, tarefas manuais e sistemas desconectados começam a limitar o crescimento, uma solução bem desenhada devolve tempo, controle e clareza.
+            Eu entro onde a operação começou a crescer além da planilha: mapeio o processo, desenho a solução e desenvolvo a aplicação ou integração necessária para organizar o trabalho.
           </p>
         </Reveal>
 
