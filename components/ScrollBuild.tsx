@@ -20,10 +20,12 @@ export function ScrollBuild() {
   const appOpacity = useTransform(scrollYProgress, [.58, .76, 1], [0, 1, 1]);
   const appScale = useTransform(scrollYProgress, [.58, .9], [.84, 1]);
   const glow = useTransform(scrollYProgress, [0, .5, 1], [.15, .35, .55]);
+  const handoffOpacity = useTransform(scrollYProgress, [.82, .92, 1], [0, 1, 1]);
+  const handoffY = useTransform(scrollYProgress, [.82, .94], [16, 0]);
 
   return (
-    <section ref={ref} className="relative h-[330vh] border-t border-white/[0.06]" id="build">
-      <div className="sticky top-0 flex h-screen min-h-[720px] items-center overflow-hidden bg-[#02050b]">
+    <section ref={ref} className="relative h-[220vh] border-t border-white/[0.06]" id="build">
+      <div className="sticky top-[76px] flex h-[calc(100vh-76px)] min-h-[640px] items-center overflow-hidden bg-[#02050b]">
         <motion.div style={{ opacity: glow }} className="absolute left-1/2 top-1/2 h-[620px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/30 blur-[150px]" />
         <div className="hero-grid absolute inset-0 opacity-50" />
         <div className="container-page relative z-10 grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:items-center">
@@ -75,6 +77,14 @@ export function ScrollBuild() {
             </motion.div>
           </div>
         </div>
+
+        <motion.div
+          style={{ opacity: handoffOpacity, y: handoffY }}
+          className="pointer-events-none absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-3 rounded-full border border-white/[0.08] bg-[#07101c]/80 px-4 py-2 font-mono text-[9px] uppercase tracking-[.14em] text-white/38 backdrop-blur-md lg:flex"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,.7)]" />
+          software pronto · agora veja o que existe por trás dele
+        </motion.div>
       </div>
     </section>
   );
