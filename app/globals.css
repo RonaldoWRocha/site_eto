@@ -734,3 +734,39 @@ a:focus-visible, button:focus-visible { outline-color: #b9a4ff; }
     max-height: calc(100dvh - 264px - env(safe-area-inset-bottom));
   }
 }
+
+@media (max-width: 767px) {
+  footer .footer-main {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+    column-gap: 16px;
+    row-gap: 28px;
+    align-items: start;
+  }
+  footer .footer-main > .footer-brand {
+    grid-column: 1 / -1;
+    text-align: center;
+    justify-self: center;
+  }
+  footer .footer-brand img { margin-inline: auto; }
+  footer .footer-navigation,
+  footer .footer-main > .footer-socials {
+    width: 100%;
+    min-width: 0;
+    justify-items: start;
+    text-align: left;
+    gap: 0;
+  }
+  footer .footer-navigation { padding-left: 12px; }
+  footer .footer-main .footer-navigation a,
+  footer .footer-main .footer-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 44px;
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  footer .footer-socials svg { flex-shrink: 0; }
+  footer .footer-socials span { min-width: 0; overflow-wrap: anywhere; }
+}
