@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, Radio, Search, Users } from "lucide-react";
+import { MapPin, Radio, Search } from "lucide-react";
 
 export function TelemetryMockup({ compact = false }: { compact?: boolean }) {
   return (
@@ -6,7 +6,7 @@ export function TelemetryMockup({ compact = false }: { compact?: boolean }) {
       <div className="flex items-center justify-between gap-3 border-b border-white/8 px-3 py-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-techBlue" />
-          <span className="truncate text-[11px] font-semibold text-ivory sm:text-xs">Norte • Telemetria</span>
+          <span className="truncate text-[11px] font-semibold text-ivory sm:text-xs">Telemetria • Frota</span>
         </div>
         <span className="shrink-0 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[10px] text-emerald-300">
           online
@@ -50,57 +50,6 @@ export function TelemetryMockup({ compact = false }: { compact?: boolean }) {
                 <span className="text-ivory">{[84, 32, 6][i]}</span>
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function SecretariaMockup({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className="relative w-full overflow-hidden rounded-[1.15rem] border border-white/10 bg-[#070d18] shadow-soft sm:rounded-[1.4rem]">
-      <div className="flex items-center justify-between gap-3 border-b border-white/8 px-3 py-3 sm:px-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5d4dff]" />
-          <span className="truncate text-[11px] font-semibold text-ivory sm:text-xs">SecretarIA • Agenda</span>
-        </div>
-        <span className="shrink-0 text-[10px] text-muted">WhatsApp + IA</span>
-      </div>
-
-      <div className={`grid ${compact ? "gap-3 p-3 sm:p-4" : "gap-4 p-3 sm:p-5 lg:grid-cols-[0.62fr_0.38fr]"}`}>
-        <div className="rounded-2xl border border-white/8 bg-[#0a101a] p-3 sm:p-4">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <p className="text-[11px] text-muted sm:text-xs">julho de 2026</p>
-              <h4 className="mt-1 text-xs font-semibold text-ivory sm:text-sm">Agenda operacional</h4>
-            </div>
-            <CalendarDays className="text-techBlue" size={18} />
-          </div>
-          <div className="grid grid-cols-7 gap-1 text-center text-[9px] text-muted sm:gap-1.5 sm:text-[10px]">
-            {["D","S","T","Q","Q","S","S"].map((day, index) => <span key={`${day}-${index}`}>{day}</span>)}
-            {Array.from({ length: 28 }).map((_, index) => (
-              <span
-                key={index}
-                className={`rounded-md border border-white/6 py-1.5 sm:rounded-lg sm:py-2 ${[7, 10, 16].includes(index) ? "bg-[#5d4dff]/25 text-ivory ring-1 ring-[#5d4dff]/40" : "bg-white/[0.025]"}`}
-              >
-                {index + 1}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-          <div className="rounded-xl border border-white/8 bg-white/[0.025] p-3">
-            <div className="mb-2 flex items-center gap-2 text-xs text-muted"><Users size={14} /> Clientes</div>
-            <strong className="text-xl text-ivory sm:text-2xl">+42</strong>
-            <p className="mt-1 text-[11px] text-techBlue sm:text-xs">novos contatos</p>
-          </div>
-          <div className="rounded-xl border border-white/8 bg-white/[0.025] p-3">
-            <p className="mb-2 text-xs text-muted">IA em ação</p>
-            <div className="rounded-xl bg-white/[0.055] p-3 text-[11px] leading-5 text-ivory/90 sm:text-xs">
-              Tenho 15:30 e 16:15 hoje. Posso reservar?
-            </div>
           </div>
         </div>
       </div>

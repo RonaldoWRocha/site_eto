@@ -4,10 +4,10 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
-  ["Soluções", "#solucoes"],
-  ["Projetos", "#projetos"],
+  ["Experiência", "#build"],
+  ["Lab", "#lab"],
+  ["Cases", "#projetos"],
   ["Processo", "#processo"],
-  ["Depoimentos", "#relatos"],
   ["Sobre", "#sobre"]
 ];
 

@@ -11,7 +11,7 @@ export function Footer() {
           <p className="mt-5 max-w-md text-sm leading-7 text-muted">Aplicações sob medida e automações para transformar processos complexos em operações mais simples, conectadas e eficientes.</p>
         </div>
         <nav className="grid content-start gap-3 text-sm text-muted">
-          <a href="#solucoes" className="hover:text-white">Soluções</a><a href="#projetos" className="hover:text-white">Projetos</a><a href="#processo" className="hover:text-white">Processo</a><a href="#sobre" className="hover:text-white">Sobre</a>
+          <a href="#build" className="hover:text-white">Experiência</a><a href="#lab" className="hover:text-white">Lab</a><a href="#projetos" className="hover:text-white">Cases</a><a href="#sobre" className="hover:text-white">Sobre</a>
         </nav>
         <div className="grid content-start gap-3 text-sm text-muted md:justify-self-end">
           <a href="mailto:contato@etorocha.com.br" className="inline-flex items-center gap-2 hover:text-white"><Mail size={16} /> contato@etorocha.com.br</a>

@@ -21,19 +21,19 @@ export function Hero() {
           </div>
 
           <h1 className="max-w-4xl text-[clamp(3.25rem,7.2vw,6.4rem)] font-semibold leading-[0.93] tracking-[-.065em] text-white">
-            Operações reais merecem <span className="text-gradient">software sob medida.</span>
+            Eu construo software. <span className="text-gradient">E este site também é uma demonstração.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-white/62 sm:text-xl sm:leading-9">
-            Transformo planilhas, tarefas manuais e sistemas desconectados em <strong className="font-medium text-white">aplicações que organizam a operação e dão controle ao negócio.</strong>
+            Backend, integrações, automação e interfaces avançadas. <strong className="font-medium text-white">Role a página e experimente parte do que eu consigo construir.</strong>
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href={whatsapp} target="_blank" rel="noreferrer" className="primary-button inline-flex h-14 items-center justify-center gap-3 px-7 text-sm font-semibold">
-              <MessageCircle size={18} /> Falar sobre minha operação
+              <MessageCircle size={18} /> Falar sobre um projeto
             </a>
-            <a href="#projetos" className="outline-button inline-flex h-14 items-center justify-center gap-3 px-7 text-sm font-semibold">
-              Ver cases <ArrowRight size={17} />
+            <a href="#build" className="outline-button inline-flex h-14 items-center justify-center gap-3 px-7 text-sm font-semibold">
+              Explorar o site <ArrowRight size={17} />
             </a>
           </div>
 
@@ -64,7 +64,7 @@ export function Hero() {
       <Reveal className="container-page mt-16 lg:mt-24">
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-y border-white/[0.07] py-4 font-mono text-[10px] uppercase tracking-[.14em] text-white/35">
           <span className="text-white/60">Stack & integrações</span>
-          {["Next.js", "Node.js", "Python", "PostgreSQL", "APIs", "n8n", "Docker"].map((item) => <span key={item}>{item}</span>)}
+          {["JavaScript", "Node.js", "Python", "ADVPL", "PHP", "PostgreSQL", "Next.js", "Docker"].map((item) => <span key={item}>{item}</span>)}
         </div>
       </Reveal>
     </section>
