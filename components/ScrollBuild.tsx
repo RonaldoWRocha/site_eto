@@ -37,7 +37,7 @@ const stages: Stage[] = [
     note: "Processo manual • fricção • retrabalho",
     icon: ScanSearch,
     color: "#7dd3fc",
-    range: [0.04, 0.18],
+    range: [0.03, 0.15],
   },
   {
     id: "dados",
@@ -47,7 +47,7 @@ const stages: Stage[] = [
     note: "Modelagem • regras • consistência",
     icon: Database,
     color: "#60a5fa",
-    range: [0.16, 0.34],
+    range: [0.14, 0.3],
   },
   {
     id: "integracoes",
@@ -57,7 +57,7 @@ const stages: Stage[] = [
     note: "APIs • webhooks • legado",
     icon: Link2,
     color: "#8b5cf6",
-    range: [0.32, 0.52],
+    range: [0.29, 0.46],
   },
   {
     id: "automacao",
@@ -67,7 +67,7 @@ const stages: Stage[] = [
     note: "n8n • eventos • orquestração",
     icon: Workflow,
     color: "#34d399",
-    range: [0.5, 0.72],
+    range: [0.45, 0.62],
   },
   {
     id: "produto",
@@ -77,7 +77,7 @@ const stages: Stage[] = [
     note: "UI • dashboards • uso real",
     icon: Gauge,
     color: "#22d3ee",
-    range: [0.7, 0.94],
+    range: [0.6, 0.8],
   },
 ];
 
@@ -98,7 +98,7 @@ export function ScrollBuild() {
   const progressLine = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const pulseOpacity = useTransform(scrollYProgress, [0, 0.18, 0.5, 1], [0.18, 0.45, 0.75, 1]);
   const introOpacity = useTransform(scrollYProgress, [0, 0.12], [0.65, 1]);
-  const finalOpacity = useTransform(scrollYProgress, [0.82, 0.95], [0, 1]);
+  const finalOpacity = useTransform(scrollYProgress, [0.72, 0.86], [0, 1]);
 
   const values = {
     diagn: useTransform(scrollYProgress, stages[0].range, [0, 1]),
@@ -127,8 +127,8 @@ export function ScrollBuild() {
         </div>
       </div>
 
-      <div className="relative h-[175vh] min-h-[1300px] lg:h-[185vh]">
-        <div className="sticky top-[88px] flex h-[calc(100vh-104px)] min-h-[700px] items-center overflow-hidden">
+      <div className="relative h-[165vh] min-h-[1180px] lg:h-[175vh]">
+        <div className="sticky top-[88px] flex h-[calc(100vh-104px)] min-h-[680px] items-center overflow-hidden">
           <div className="container-page relative z-10 grid h-full gap-8 py-6 lg:grid-cols-[0.84fr_1.16fr] lg:gap-10">
             <motion.div style={{ opacity: introOpacity }} className="flex min-h-0 flex-col justify-center">
               <div className="rounded-[28px] border border-white/[0.08] bg-[linear-gradient(145deg,rgba(8,16,30,.92),rgba(3,7,14,.96))] p-5 shadow-[0_35px_100px_rgba(0,0,0,.35)] backdrop-blur-xl sm:p-6">
@@ -222,7 +222,7 @@ export function ScrollBuild() {
 
               <SceneCard
                 progress={values.diagn}
-                className="left-[5%] top-[10%] w-[36%]"
+                className="left-[5%] top-[8%] w-[36%]"
                 accent="#7dd3fc"
                 kicker="processo manual"
                 title="Planilhas, mensagens e etapas soltas"
@@ -243,7 +243,7 @@ export function ScrollBuild() {
 
               <SceneCard
                 progress={values.dados}
-                className="right-[4%] top-[21%] w-[34%]"
+                className="right-[4%] top-[18%] w-[34%]"
                 accent="#60a5fa"
                 kicker="dados"
                 title="Campos, entidades e validações"
@@ -258,7 +258,7 @@ export function ScrollBuild() {
 
               <SceneCard
                 progress={values.integ}
-                className="left-[4.5%] top-[39%] w-[36%]"
+                className="left-[4.5%] top-[33%] w-[36%]"
                 accent="#8b5cf6"
                 kicker="integrações"
                 title="APIs, telemetria, ERP e serviços"
@@ -273,7 +273,7 @@ export function ScrollBuild() {
 
               <SceneCard
                 progress={values.autom}
-                className="right-[4.5%] top-[50%] w-[32%]"
+                className="right-[4.5%] top-[44%] w-[32%]"
                 accent="#34d399"
                 kicker="automação"
                 title="Fluxos puxando ações para dentro"
@@ -291,7 +291,7 @@ export function ScrollBuild() {
 
               <SceneCard
                 progress={values.prod}
-                className="bottom-[6.5%] left-[17%] w-[66%]"
+                className="bottom-[7%] left-[16%] w-[64%]"
                 accent="#22d3ee"
                 kicker="produto"
                 title="Operação organizada em uma interface utilizável"
