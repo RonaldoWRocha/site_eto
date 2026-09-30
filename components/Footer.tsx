@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="section-border pt-12">
       <div className="footer-main container-page grid gap-10 pb-10 md:grid-cols-[1.3fr_.7fr_1fr]">
         <div className="footer-brand">
-          <Image src="/images/eto-logo.png" alt="Éto Rocha — Consultoria & Tecnologia" width={2172} height={724} sizes="270px" className="h-auto w-[270px]" />
+          <Image src="/images/eto-logo.png" alt="Éto Rocha — Consultoria & Tecnologia" width={2172} height={724} sizes="(min-width: 1024px) 340px, 270px" className="h-auto w-[270px] lg:w-[340px]" />
           <p className="mt-5 max-w-md text-sm leading-7 text-muted">Aplicações sob medida e automações para transformar processos complexos em operações mais simples, conectadas e eficientes.</p>
         </div>
         <nav className="footer-navigation grid content-start gap-3 text-sm text-muted" aria-label="Navegação do rodapé">

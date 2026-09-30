@@ -22,7 +22,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#030711]/75 backdrop-blur-2xl">
       <div className="container-page flex h-[76px] items-center justify-between">
         <a href="#inicio" aria-label="ÉTO - Início">
-          <Image src="/images/eto-logo.png" alt="Éto Rocha — Consultoria & Tecnologia" width={2172} height={724} sizes="216px" priority className="h-auto w-[216px]" />
+          <Image src="/images/eto-logo.png" alt="Éto Rocha — Consultoria & Tecnologia" width={2172} height={724} sizes="(min-width: 1024px) 270px, 216px" priority className="h-auto w-[216px] lg:w-[270px]" />
         </a>
 
         <nav className="hidden items-center gap-7 text-sm text-muted lg:flex" aria-label="Navegação principal">

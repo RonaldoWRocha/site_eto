@@ -22,9 +22,9 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
       gradient.setAttribute("gradientUnits", "userSpaceOnUse");
       gradient.setAttribute("x1", "0");
       gradient.setAttribute("x2", "0");
-      ["#9484ff", "#52c9ac"].forEach((color, offset) => {
+      ["#8b45ff", "#315bff", "#35d8ef"].forEach((color, index) => {
         const stop = document.createElementNS(namespace, "stop");
-        stop.setAttribute("offset", String(offset));
+        stop.setAttribute("offset", String(index / 2));
         stop.setAttribute("stop-color", color);
         gradient.appendChild(stop);
       });
@@ -119,7 +119,7 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
         const middle = (startY + endY) / 2;
         const segment = segments[index];
         const { gradient, paths } = segment;
-        // Each independent curve owns its full purple-to-green range.
+        // Each independent curve owns its full purple-to-cyan range.
         const d = `M ${startX} ${startY} C ${startX} ${middle}, ${point.x} ${middle}, ${point.x} ${endY}`;
         if (segment.geometry !== d) {
         segment.geometry = d;
