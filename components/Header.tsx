@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import Image from "next/image";
 
 const navItems = [
   ["Experiência", "#build"],
@@ -21,7 +22,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#030711]/75 backdrop-blur-2xl">
       <div className="container-page flex h-[76px] items-center justify-between">
         <a href="#inicio" aria-label="ÉTO - Início">
-          <img src="/images/eto-logo.svg" alt="ÉTO" className="h-10 w-auto" />
+          <Image src="/images/eto-logo.png" alt="Éto Rocha — Consultoria & Tecnologia" width={2172} height={724} sizes="216px" priority className="h-auto w-[216px]" />
         </a>
 
         <nav className="hidden items-center gap-7 text-sm text-muted lg:flex" aria-label="Navegação principal">

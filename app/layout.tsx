@@ -3,12 +3,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://etorocha.com.br"),
-  title: "Éto Rocha | Aplicações sob medida e automações",
+  title: "Éto Rocha | Tecnologia que resolve",
   description: "Aplicações sob medida, sistemas, dashboards, integrações e automações para reduzir tarefas manuais e organizar a operação da sua empresa.",
   alternates: { canonical: "/" },
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/favicon.svg" },
+  icons: { icon: { url: "/eto-icon.png", type: "image/png" }, shortcut: "/eto-icon.png", apple: "/eto-icon.png" },
   openGraph: {
-    title: "Éto Rocha | Aplicações e automações",
+    title: "Éto Rocha | Tecnologia que resolve",
     description: "Tecnologia sob medida para simplificar processos e dar mais controle ao seu negócio.",
     type: "website",
     locale: "pt_BR",

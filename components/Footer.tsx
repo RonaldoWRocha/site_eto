@@ -1,4 +1,5 @@
 import { Github, Instagram, Mail, MessageCircle } from "lucide-react";
+import Image from "next/image";
 
 const whatsapp = "https://wa.me/5548998328004?text=Ol%C3%A1%2C%20%C3%89to.%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto.";
 
@@ -7,7 +8,7 @@ export function Footer() {
     <footer className="section-border pt-12">
       <div className="footer-main container-page grid gap-10 pb-10 md:grid-cols-[1.3fr_.7fr_1fr]">
         <div className="footer-brand">
-          <img src="/images/eto-logo.svg" alt="ÉTO" className="h-11 w-auto" />
+          <Image src="/images/eto-logo.png" alt="Éto Rocha — Consultoria & Tecnologia" width={2172} height={724} sizes="270px" className="h-auto w-[270px]" />
           <p className="mt-5 max-w-md text-sm leading-7 text-muted">Aplicações sob medida e automações para transformar processos complexos em operações mais simples, conectadas e eficientes.</p>
         </div>
         <nav className="footer-navigation grid content-start gap-3 text-sm text-muted" aria-label="Navegação do rodapé">
@@ -20,7 +21,7 @@ export function Footer() {
           <a href="https://www.instagram.com/etorocha.ti/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-white"><Instagram size={16} /> Instagram</a>
         </div>
       </div>
-      <div className="border-t border-white/[0.07] py-5"><div className="container-page flex flex-col gap-2 text-xs text-muted sm:flex-row sm:justify-between"><p>© 2026 Éto Rocha. Todos os direitos reservados.</p><p>Do problema à solução.</p></div></div>
+      <div className="border-t border-white/[0.07] py-5"><div className="container-page flex flex-col gap-2 text-xs text-muted sm:flex-row sm:justify-between"><p>© 2026 Éto Rocha. Todos os direitos reservados.</p><p>Tecnologia que resolve</p></div></div>
     </footer>
   );
 }
