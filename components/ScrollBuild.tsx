@@ -1,154 +1,444 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Braces, Database, FileSpreadsheet, Gauge, Server, Workflow } from "lucide-react";
-import { useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Braces,
+  Database,
+  FileSpreadsheet,
+  Gauge,
+  Layers3,
+  Link2,
+  Network,
+  ScanSearch,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
 
-const stages = [
-  { at: "00", title: "Processo manual", text: "Dados espalhados, retrabalho e pouca rastreabilidade.", icon: FileSpreadsheet },
-  { at: "01", title: "Estrutura", text: "Entidades, regras e fluxo passam a ter forma.", icon: Database },
-  { at: "02", title: "Backend", text: "APIs conectam sistemas, automações e dados.", icon: Server },
-  { at: "03", title: "Produto", text: "A operação vira uma interface clara e utilizável.", icon: Gauge },
+type Stage = {
+  id: string;
+  index: string;
+  title: string;
+  copy: string;
+  note: string;
+  icon: any;
+  color: string;
+  range: [number, number];
+};
+
+const stages: Stage[] = [
+  {
+    id: "diagnostico",
+    index: "00",
+    title: "Diagnóstico",
+    copy: "O primeiro passo é entender onde o processo quebra e o que realmente precisa mudar.",
+    note: "Processo manual • fricção • retrabalho",
+    icon: ScanSearch,
+    color: "#7dd3fc",
+    range: [0.04, 0.18],
+  },
+  {
+    id: "dados",
+    index: "01",
+    title: "Dados estruturados",
+    copy: "As informações deixam de ficar espalhadas e passam a ter regra, forma e rastreabilidade.",
+    note: "Modelagem • regras • consistência",
+    icon: Database,
+    color: "#60a5fa",
+    range: [0.16, 0.34],
+  },
+  {
+    id: "integracoes",
+    index: "02",
+    title: "Integrações",
+    copy: "Sistemas, APIs, telemetria e ERPs passam a conversar em vez de competir pelo mesmo dado.",
+    note: "APIs • webhooks • legado",
+    icon: Link2,
+    color: "#8b5cf6",
+    range: [0.32, 0.52],
+  },
+  {
+    id: "automacao",
+    index: "03",
+    title: "Automação",
+    copy: "As conexões viram fluxos: validação, gatilhos, eventos e ações acontecendo no tempo certo.",
+    note: "n8n • eventos • orquestração",
+    icon: Workflow,
+    color: "#34d399",
+    range: [0.5, 0.72],
+  },
+  {
+    id: "produto",
+    index: "04",
+    title: "Produto pronto",
+    copy: "No final, a operação ganha interface, clareza e um sistema que realmente sustenta o negócio.",
+    note: "UI • dashboards • uso real",
+    icon: Gauge,
+    color: "#22d3ee",
+    range: [0.7, 0.94],
+  },
 ];
 
 export function ScrollBuild() {
-  const [active, setActive] = useState(0);
+  const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(stages[0].id);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const current = [...stages].reverse().find((stage) => latest >= stage.range[0]) ?? stages[0];
+    setActive(current.id);
+  });
+
+  const progressLine = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const pulseOpacity = useTransform(scrollYProgress, [0, 0.18, 0.5, 1], [0.18, 0.45, 0.75, 1]);
+  const introOpacity = useTransform(scrollYProgress, [0, 0.12], [0.65, 1]);
+  const finalOpacity = useTransform(scrollYProgress, [0.82, 0.95], [0, 1]);
+
+  const values = {
+    diagn: useTransform(scrollYProgress, stages[0].range, [0, 1]),
+    dados: useTransform(scrollYProgress, stages[1].range, [0, 1]),
+    integ: useTransform(scrollYProgress, stages[2].range, [0, 1]),
+    autom: useTransform(scrollYProgress, stages[3].range, [0, 1]),
+    prod: useTransform(scrollYProgress, stages[4].range, [0, 1]),
+  };
 
   return (
-    <section id="build" className="relative overflow-hidden border-t border-white/[0.06] bg-[#02050b] py-20 lg:py-28">
-      <div className="absolute left-1/2 top-1/2 h-[620px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[150px]" />
-      <div className="hero-grid absolute inset-0 opacity-35" />
+    <section id="build" ref={ref} className="relative border-t border-white/[0.06] bg-[#02050b]">
+      <div className="hero-grid absolute inset-0 opacity-40" />
+      <div className="absolute left-[12%] top-40 h-[360px] w-[360px] rounded-full bg-blue-600/10 blur-[120px]" />
+      <div className="absolute right-[8%] top-[24%] h-[420px] w-[420px] rounded-full bg-cyan-400/[0.08] blur-[140px]" />
 
-      <div className="container-page relative z-10 grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:items-center">
-        <div>
-          <p className="eyebrow text-cyan-300">Experiência / 01</p>
-          <h2 className="mt-5 text-4xl font-semibold leading-[.98] tracking-[-.055em] text-white sm:text-5xl lg:text-6xl">
-            Do caos operacional ao <span className="text-gradient">software.</span>
+      <div className="container-page relative z-10 pt-16 lg:pt-20">
+        <div className="max-w-3xl">
+          <p className="eyebrow text-cyan-300">Scroll experience / 01</p>
+          <h2 className="mt-5 text-4xl font-semibold leading-[0.96] tracking-[-.055em] text-white sm:text-5xl lg:text-6xl">
+            As conexões aparecem, <span className="text-gradient">puxam o sistema</span> e revelam a estrutura.
           </h2>
-          <p className="mt-6 max-w-lg text-base leading-8 text-white/50">
-            Clique nas etapas. A interface muda para mostrar como um processo manual ganha estrutura, integração e vira produto.
+          <p className="mt-6 max-w-2xl text-base leading-8 text-white/52 sm:text-lg">
+            Aqui o scroll não serve só para descer a página. Ele constrói a lógica da aplicação: problema, dados, integrações,
+            automação e produto — e volta tudo quando você sobe.
           </p>
-
-          <div className="mt-9 grid gap-2">
-            {stages.map(({ at, title, text, icon: Icon }, i) => {
-              const selected = active === i;
-              return (
-                <button
-                  key={at}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  className={`grid w-full grid-cols-[38px_1fr] gap-3 rounded-xl border p-3 text-left transition-all duration-300 ${
-                    selected
-                      ? "border-cyan-300/20 bg-cyan-300/[0.055] shadow-[0_12px_40px_rgba(34,211,238,.06)]"
-                      : "border-white/[0.06] bg-white/[0.018] hover:border-white/[0.12] hover:bg-white/[0.03]"
-                  }`}
-                >
-                  <span className={`grid h-9 w-9 place-items-center rounded-lg border ${selected ? "border-cyan-300/20 bg-cyan-300/[0.07]" : "border-white/[0.07] bg-white/[0.025]"}`}>
-                    <Icon size={15} className={selected ? "text-cyan-300" : "text-blue-300/70"} />
-                  </span>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[9px] text-cyan-300">{at}</span>
-                      <strong className={selected ? "text-sm text-white" : "text-sm text-white/55"}>{title}</strong>
-                    </div>
-                    <p className={selected ? "mt-1 text-xs leading-5 text-white/48" : "mt-1 text-xs leading-5 text-white/25"}>{text}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="relative mx-auto h-[590px] w-full max-w-[760px]">
-          <div className="absolute inset-0 rounded-[32px] border border-white/[0.06] bg-[#040914]/75 shadow-[0_60px_150px_rgba(0,0,0,.45)] backdrop-blur-sm" />
-
-          <AnimatePresence mode="wait">
-            {active === 0 && <ManualPanel key="manual" />}
-            {active === 1 && <StructurePanel key="structure" />}
-            {active === 2 && <BackendPanel key="backend" />}
-            {active === 3 && <ProductPanel key="product" />}
-          </AnimatePresence>
-
-          <div className="absolute bottom-4 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/[0.08] bg-[#07101c]/90 px-3 py-2 backdrop-blur-md">
-            {stages.map((s, i) => (
-              <button
-                key={s.at}
-                type="button"
-                aria-label={`Abrir etapa ${s.title}`}
-                onClick={() => setActive(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${active === i ? "w-6 bg-cyan-300" : "w-1.5 bg-white/20 hover:bg-white/40"}`}
-              />
-            ))}
-          </div>
         </div>
       </div>
 
-      <div className="container-page relative z-10 mt-12 border-t border-white/[0.07] pt-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-[.14em] text-white/28">Processo → arquitetura → integração → produto</p>
-          <a href="#lab" className="font-mono text-[10px] uppercase tracking-[.14em] text-cyan-300/80 transition hover:text-cyan-200">Ver a stack em ação ↓</a>
+      <div className="relative h-[175vh] min-h-[1300px] lg:h-[185vh]">
+        <div className="sticky top-[88px] flex h-[calc(100vh-104px)] min-h-[700px] items-center overflow-hidden">
+          <div className="container-page relative z-10 grid h-full gap-8 py-6 lg:grid-cols-[0.84fr_1.16fr] lg:gap-10">
+            <motion.div style={{ opacity: introOpacity }} className="flex min-h-0 flex-col justify-center">
+              <div className="rounded-[28px] border border-white/[0.08] bg-[linear-gradient(145deg,rgba(8,16,30,.92),rgba(3,7,14,.96))] p-5 shadow-[0_35px_100px_rgba(0,0,0,.35)] backdrop-blur-xl sm:p-6">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">
+                  <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(103,232,249,.75)]" />
+                  rede viva / arquitetura em movimento
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  {stages.map((stage) => (
+                    <StageItem key={stage.id} stage={stage} active={active === stage.id} />
+                  ))}
+                </div>
+
+                <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 rounded-xl border border-white/[0.08] bg-white/[0.04] p-2">
+                      {(() => {
+                        const Icon = stages.find((stage) => stage.id === active)?.icon ?? Network;
+                        return <Icon size={16} className="text-cyan-300" />;
+                      })()}
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[.14em] text-white/35">etapa ativa</p>
+                      <p className="mt-2 text-lg font-semibold text-white">{stages.find((stage) => stage.id === active)?.title}</p>
+                      <p className="mt-2 text-sm leading-7 text-white/48">{stages.find((stage) => stage.id === active)?.copy}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-blue-400/12 bg-blue-400/[0.045] px-4 py-3 font-mono text-[10px] uppercase tracking-[.14em] text-white/42">
+                  <ArrowDown size={13} className="text-blue-300" /> role para conectar • suba para desmontar
+                </div>
+              </div>
+            </motion.div>
+
+            <div className="relative min-h-[620px]">
+              <div className="absolute inset-0 rounded-[30px] border border-white/[0.08] bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,.09),transparent_34%),linear-gradient(145deg,rgba(7,14,26,.97),rgba(3,7,14,.98))] shadow-[0_40px_120px_rgba(0,0,0,.48)] backdrop-blur-xl" />
+              <div className="absolute inset-[18px] rounded-[24px] border border-white/[0.06] bg-[linear-gradient(rgba(96,165,250,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(96,165,250,.035)_1px,transparent_1px),linear-gradient(145deg,rgba(4,9,18,.9),rgba(5,10,18,.7))] bg-[size:32px_32px,32px_32px,100%_100%]" />
+
+              <div className="absolute inset-0">
+                <svg viewBox="0 0 860 640" className="absolute inset-0 h-full w-full">
+                  <defs>
+                    <linearGradient id="routeGradient" x1="0" x2="1">
+                      <stop offset="0%" stopColor="#67e8f9" />
+                      <stop offset="55%" stopColor="#60a5fa" />
+                      <stop offset="100%" stopColor="#8b5cf6" />
+                    </linearGradient>
+                    <linearGradient id="successGradient" x1="0" x2="1">
+                      <stop offset="0%" stopColor="#22d3ee" />
+                      <stop offset="100%" stopColor="#34d399" />
+                    </linearGradient>
+                    <filter id="softGlow">
+                      <feGaussianBlur stdDeviation="7" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <path d="M430 58 L430 530" stroke="rgba(255,255,255,0.07)" strokeWidth="2" strokeDasharray="5 10" fill="none" />
+                  <motion.path style={{ pathLength: progressLine }} d="M430 58 L430 530" stroke="url(#routeGradient)" strokeWidth="3.5" strokeLinecap="round" fill="none" filter="url(#softGlow)" />
+
+                  <ConnectionPath progress={values.diagn} d="M430 112 L430 132 Q430 156 360 156 L284 156" />
+                  <ConnectionPath progress={values.dados} d="M430 194 L430 210 Q430 236 520 236 L590 236" />
+                  <ConnectionPath progress={values.integ} d="M430 294 L430 314 Q430 338 355 338 L282 338" />
+                  <ConnectionPath progress={values.autom} d="M430 374 L430 392 Q430 420 536 420 L622 420" />
+                  <ConnectionPath progress={values.prod} d="M430 486 L430 504 Q430 540 430 540" color="url(#successGradient)" />
+
+                  {[
+                    { y: 112, label: '00' },
+                    { y: 194, label: '01' },
+                    { y: 294, label: '02' },
+                    { y: 374, label: '03' },
+                    { y: 486, label: '04' },
+                  ].map((node, index) => {
+                    const mv = [values.diagn, values.dados, values.integ, values.autom, values.prod][index];
+                    return (
+                      <g key={node.y}>
+                        <motion.circle cx="430" cy={node.y} r="18" fill="rgba(4,10,20,.95)" stroke="rgba(255,255,255,.09)" strokeWidth="1.5" style={{ opacity: pulseOpacity }} />
+                        <motion.circle cx="430" cy={node.y} r="5.5" fill={index < 4 ? '#67e8f9' : '#34d399'} style={{ scale: mv, opacity: mv }} filter="url(#softGlow)" />
+                        <text x="430" y={node.y + 36} textAnchor="middle" fill="rgba(255,255,255,.24)" style={{ fontSize: '10px', fontFamily: 'SFMono-Regular, Menlo, Monaco, Consolas, monospace', letterSpacing: '0.22em' }}>{node.label}</text>
+                      </g>
+                    );
+                  })}
+
+                  <motion.circle cx="430" cy="530" r="12" fill="#34d399" style={{ opacity: finalOpacity }} filter="url(#softGlow)" />
+                </svg>
+              </div>
+
+              <SceneCard
+                progress={values.diagn}
+                className="left-[5%] top-[10%] w-[36%]"
+                accent="#7dd3fc"
+                kicker="processo manual"
+                title="Planilhas, mensagens e etapas soltas"
+                icon={<FileSpreadsheet size={16} className="text-cyan-300" />}
+              >
+                <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                  <div className="grid grid-cols-4 gap-2 font-mono text-[9px] uppercase text-white/30">
+                    {['motor.', 'litros', 'valor', 'status'].map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                  <div className="mt-3 space-y-2 text-sm text-white/58">
+                    <div className="grid grid-cols-4 gap-2"><span>João</span><span>87,4</span><span>532</span><span className="text-amber-300">pend.</span></div>
+                    <div className="grid grid-cols-4 gap-2"><span>Carlos</span><span>63,1</span><span>404</span><span className="text-red-300">erro</span></div>
+                  </div>
+                </div>
+              </SceneCard>
+
+              <SceneCard
+                progress={values.dados}
+                className="right-[4%] top-[21%] w-[34%]"
+                accent="#60a5fa"
+                kicker="dados"
+                title="Campos, entidades e validações"
+                icon={<Database size={16} className="text-blue-300" />}
+              >
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {['driver_id', 'vehicle_id', 'fuel_liters', 'amount', 'timestamp'].map((tag) => (
+                    <span key={tag} className="rounded-full border border-blue-300/14 bg-blue-400/[0.08] px-3 py-1 font-mono text-[10px] text-blue-100/85">{tag}</span>
+                  ))}
+                </div>
+              </SceneCard>
+
+              <SceneCard
+                progress={values.integ}
+                className="left-[4.5%] top-[39%] w-[36%]"
+                accent="#8b5cf6"
+                kicker="integrações"
+                title="APIs, telemetria, ERP e serviços"
+                icon={<Braces size={16} className="text-violet-300" />}
+              >
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  {['TRUCKS', 'ERP / ADVPL', 'Webhook', 'PHP legado'].map((tag) => (
+                    <div key={tag} className="rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-3 font-mono text-[10px] uppercase tracking-[.12em] text-white/60">{tag}</div>
+                  ))}
+                </div>
+              </SceneCard>
+
+              <SceneCard
+                progress={values.autom}
+                className="right-[4.5%] top-[50%] w-[32%]"
+                accent="#34d399"
+                kicker="automação"
+                title="Fluxos puxando ações para dentro"
+                icon={<Workflow size={16} className="text-emerald-300" />}
+              >
+                <div className="mt-4 flex items-center gap-2 overflow-hidden rounded-xl border border-emerald-300/12 bg-emerald-400/[0.045] p-3 font-mono text-[9px] uppercase tracking-[.12em] text-white/65">
+                  {['trigger', 'validate', 'route', 'notify'].map((item, i) => (
+                    <div key={item} className="flex items-center gap-2">
+                      <span className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-2">{item}</span>
+                      {i < 3 && <ArrowUpRight size={12} className="text-emerald-300/85" />}
+                    </div>
+                  ))}
+                </div>
+              </SceneCard>
+
+              <SceneCard
+                progress={values.prod}
+                className="bottom-[6.5%] left-[17%] w-[66%]"
+                accent="#22d3ee"
+                kicker="produto"
+                title="Operação organizada em uma interface utilizável"
+                icon={<Layers3 size={16} className="text-cyan-300" />}
+                delay={0.08}
+              >
+                <div className="mt-4 overflow-hidden rounded-[18px] border border-white/[0.07] bg-[#07111d]">
+                  <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
+                    <div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-red-400/70" /><span className="h-2 w-2 rounded-full bg-amber-300/70" /><span className="h-2 w-2 rounded-full bg-emerald-400/70" /></div>
+                    <span className="ml-2 font-mono text-[9px] uppercase tracking-[.14em] text-white/28">operation.center</span>
+                    <span className="ml-auto rounded-full bg-emerald-400/10 px-2 py-1 font-mono text-[8px] uppercase tracking-[.14em] text-emerald-300">online</span>
+                  </div>
+                  <div className="grid grid-cols-[110px_1fr] gap-0">
+                    <div className="border-r border-white/[0.06] p-3">
+                      {['Visão geral', 'Abastec.', 'Jornadas', 'Financeiro'].map((item, i) => (
+                        <div key={item} className={`mb-2 rounded-lg px-2 py-2 text-[10px] ${i === 0 ? 'bg-white/[0.06] text-white' : 'text-white/30'}`}>{item}</div>
+                      ))}
+                    </div>
+                    <div className="p-4">
+                      <div className="grid grid-cols-3 gap-2">
+                        {[['28', 'jornadas'], ['R$ 18,4k', 'abastec.'], ['96%', 'conciliação']].map(([v, l]) => (
+                          <div key={l} className="rounded-xl border border-white/[0.06] bg-white/[0.025] p-3">
+                            <strong className="block text-sm text-white">{v}</strong>
+                            <span className="mt-1 block font-mono text-[8px] uppercase tracking-[.14em] text-white/25">{l}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-3 h-28 rounded-xl border border-white/[0.06] bg-[linear-gradient(rgba(96,165,250,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(96,165,250,.04)_1px,transparent_1px)] bg-[size:20px_20px] p-3">
+                        <div className="flex h-full items-end gap-1.5">
+                          {[35, 54, 48, 70, 64, 82, 68, 88, 72, 96].map((h, i) => (
+                            <span key={i} className="flex-1 rounded-t bg-gradient-to-t from-blue-600/30 to-cyan-300/60" style={{ height: `${h}%` }} />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </SceneCard>
+
+              <motion.div
+                style={{ opacity: finalOpacity }}
+                className="absolute bottom-[4%] right-[4%] flex items-center gap-2 rounded-full border border-emerald-300/16 bg-emerald-400/[0.06] px-3 py-2 font-mono text-[9px] uppercase tracking-[.16em] text-emerald-200/80"
+              >
+                <Sparkles size={12} className="text-emerald-300" /> pronto para virar caso real
+              </motion.div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-const panelMotion = {
-  initial: { opacity: 0, y: 16, scale: 0.985 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-  exit: { opacity: 0, y: -10, scale: 0.99 },
-  transition: { duration: 0.28 },
-};
+function StageItem({ stage, active }: { stage: Stage; active: boolean }) {
+  const Icon = stage.icon;
 
-function ManualPanel() {
   return (
-    <motion.div {...panelMotion} className="absolute inset-6 z-40 overflow-hidden rounded-2xl border border-emerald-300/15 bg-[#07110e] p-5 sm:inset-10 sm:p-7">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-        <div className="flex items-center gap-3"><FileSpreadsheet size={18} className="text-emerald-300"/><span className="font-mono text-xs text-white/70">controle_operacao_FINAL_v7.xlsx</span></div>
-        <span className="rounded bg-amber-400/10 px-2 py-1 font-mono text-[9px] uppercase text-amber-300">manual</span>
+    <div
+      className={`rounded-2xl border px-4 py-4 transition duration-300 ${
+        active
+          ? "border-white/[0.12] bg-white/[0.05] shadow-[0_16px_40px_rgba(0,0,0,.22)]"
+          : "border-white/[0.05] bg-white/[0.02]"
+      }`}
+    >
+      <div className="flex items-start gap-3">
+        <div
+          className="mt-0.5 rounded-xl border p-2.5"
+          style={{
+            borderColor: active ? `${stage.color}33` : "rgba(255,255,255,.06)",
+            background: active ? `${stage.color}14` : "rgba(255,255,255,.025)",
+          }}
+        >
+          <Icon size={15} style={{ color: active ? stage.color : "rgba(255,255,255,.35)" }} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[10px] uppercase tracking-[.16em] text-white/32">{stage.index}</span>
+            <strong className={`text-sm ${active ? "text-white" : "text-white/55"}`}>{stage.title}</strong>
+          </div>
+          <p className={`mt-1 font-mono text-[10px] uppercase tracking-[.12em] ${active ? "text-white/42" : "text-white/20"}`}>{stage.note}</p>
+        </div>
       </div>
-      <div className="mt-5 grid grid-cols-5 overflow-hidden rounded-lg border border-white/[0.08] text-[10px] sm:text-xs">
-        {['MOTORISTA','PLACA','LITROS','VALOR','STATUS'].map(h => <div key={h} className="border-b border-r border-white/[0.06] bg-white/[0.04] p-3 font-mono text-white/35">{h}</div>)}
-        {Array.from({length:20}).map((_,i)=><div key={i} className="h-11 border-b border-r border-white/[0.05] p-3 text-white/40">{['Carlos','ABC1D23','87,4','R$ 532','PEND.'][i%5]}</div>)}
-      </div>
-      <div className="mt-5 flex gap-2"><span className="rounded-md bg-red-400/10 px-3 py-2 font-mono text-[9px] text-red-300">3 ERROS</span><span className="rounded-md bg-amber-400/10 px-3 py-2 font-mono text-[9px] text-amber-300">12 PENDÊNCIAS</span></div>
-    </motion.div>
+    </div>
   );
 }
 
-function StructurePanel() {
-  const fields = ['driver_id','vehicle_id','fuel_liters','amount','odometer','timestamp'];
+function ConnectionPath({
+  progress,
+  d,
+  color = "url(#routeGradient)",
+}: {
+  progress: any;
+  d: string;
+  color?: string;
+}) {
   return (
-    <motion.div {...panelMotion} className="absolute inset-6 z-40 overflow-hidden rounded-2xl border border-cyan-300/15 bg-[#06101b] p-6 sm:inset-10 sm:p-8">
-      <div className="flex items-center gap-3 border-b border-white/[0.08] pb-5"><Database size={18} className="text-cyan-300"/><div><p className="font-mono text-[9px] uppercase tracking-[.15em] text-cyan-300">data model</p><p className="mt-1 text-sm text-white/60">A informação ganha forma e regra.</p></div></div>
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {fields.map((x,i)=><motion.div key={x} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:i*.045}} className="rounded-xl border border-cyan-300/15 bg-[#07121d] p-4 shadow-xl"><p className="font-mono text-[9px] uppercase tracking-[.12em] text-cyan-300">FIELD_0{i+1}</p><p className="mt-2 text-sm text-white/80">{x}</p><div className="mt-4 h-1 rounded bg-white/[0.04]"><div className="h-full rounded bg-cyan-300/40" style={{width:`${45+i*8}%`}}/></div></motion.div>)}
-      </div>
-      <div className="mt-7 grid grid-cols-3 gap-3 font-mono text-[9px] uppercase tracking-[.1em] text-white/30"><span className="rounded-lg border border-white/[0.06] p-3">validate()</span><span className="rounded-lg border border-white/[0.06] p-3">normalize()</span><span className="rounded-lg border border-white/[0.06] p-3">persist()</span></div>
-    </motion.div>
+    <>
+      <path d={d} stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <motion.path
+        d={d}
+        stroke={color}
+        strokeWidth="3"
+        strokeLinecap="round"
+        fill="none"
+        style={{ pathLength: progress, opacity: progress }}
+        filter="url(#softGlow)"
+      />
+    </>
   );
 }
 
-function BackendPanel() {
-  return (
-    <motion.div {...panelMotion} className="absolute inset-6 z-40 overflow-hidden rounded-2xl border border-blue-300/15 bg-[#050d18] p-6 sm:inset-10 sm:p-8">
-      <div className="flex items-center gap-3"><Braces size={18} className="text-blue-300"/><div><p className="font-mono text-[9px] uppercase tracking-[.15em] text-blue-300">integration layer</p><p className="mt-1 text-sm text-white/60">Serviços começam a conversar.</p></div></div>
-      <div className="mt-9 grid gap-4">
-        {[['TRUCKS / ERP','GET /external/data'],['API','POST /api/v1/fuelings'],['AUTOMAÇÃO','workflow.operation.updated'],['POSTGRESQL','transaction committed']].map(([a,b],i)=><motion.div key={a} initial={{opacity:0,x:-14}} animate={{opacity:1,x:0}} transition={{delay:i*.08}} className="relative flex items-center gap-4 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4"><span className="grid h-9 w-9 place-items-center rounded-lg border border-blue-300/15 bg-blue-400/[0.06] font-mono text-[9px] text-blue-200">0{i+1}</span><div><strong className="text-sm text-white/80">{a}</strong><p className="mt-1 font-mono text-[10px] text-white/30">{b}</p></div>{i<3&&<span className="absolute -bottom-4 left-[33px] h-4 w-px bg-gradient-to-b from-cyan-300/50 to-transparent"/>}</motion.div>)}
-      </div>
-      <div className="mt-6 flex items-center justify-between rounded-xl border border-emerald-400/10 bg-emerald-400/[0.035] p-4"><span className="font-mono text-[10px] uppercase tracking-[.12em] text-emerald-300">4 serviços conectados</span><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400"/></div>
-    </motion.div>
-  );
-}
+function SceneCard({
+  progress,
+  className,
+  kicker,
+  title,
+  icon,
+  children,
+  accent,
+  delay = 0,
+}: {
+  progress: any;
+  className: string;
+  kicker: string;
+  title: string;
+  icon: ReactNode;
+  children: ReactNode;
+  accent: string;
+  delay?: number;
+}) {
+  const y = useTransform(progress, [0, 1], [56 - delay * 100, 0]);
+  const opacity = useTransform(progress, [0, 0.28, 1], [0, 0.55, 1]);
+  const scale = useTransform(progress, [0, 1], [0.96, 1]);
 
-function ProductPanel() {
   return (
-    <motion.div {...panelMotion} className="absolute inset-5 z-50 overflow-hidden rounded-2xl border border-blue-300/20 bg-[#050b15] shadow-[0_40px_100px_rgba(0,0,0,.65)] sm:inset-8">
-      <div className="flex h-12 items-center border-b border-white/[0.07] px-4"><div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-red-400/70"/><span className="h-2 w-2 rounded-full bg-amber-300/70"/><span className="h-2 w-2 rounded-full bg-emerald-400/70"/></div><span className="ml-4 font-mono text-[9px] uppercase tracking-[.15em] text-white/30">operation.center</span><span className="ml-auto rounded-full bg-emerald-400/10 px-2 py-1 font-mono text-[8px] uppercase text-emerald-300">live</span></div>
-      <div className="grid h-[calc(100%-48px)] grid-cols-[70px_1fr] sm:grid-cols-[150px_1fr]">
-        <aside className="border-r border-white/[0.07] p-3"><div className="mb-6 h-7 rounded bg-blue-500/15"/>{['Visão geral','Abastec.','Jornadas','Financeiro','Frota'].map((x,i)=><div key={x} className={`mb-2 rounded px-2 py-2 text-[9px] sm:text-[11px] ${i===0?'bg-white/[0.06] text-white':'text-white/30'}`}>{x}</div>)}</aside>
-        <div className="p-4 sm:p-6"><div className="flex items-start justify-between"><div><p className="font-mono text-[9px] uppercase tracking-[.15em] text-cyan-300">dashboard</p><h3 className="mt-1 text-xl font-semibold text-white sm:text-2xl">Operação de hoje</h3></div><Workflow size={18} className="text-white/25"/></div><div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">{[['28','jornadas'],['R$ 18,4k','abastec.'],['96%','conciliação']].map(([v,l])=><div key={l} className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 sm:p-4"><strong className="block text-sm text-white sm:text-xl">{v}</strong><span className="mt-1 block text-[8px] uppercase text-white/25 sm:text-[9px]">{l}</span></div>)}</div><div className="mt-4 h-36 rounded-xl border border-white/[0.07] bg-[linear-gradient(rgba(96,165,250,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(96,165,250,.04)_1px,transparent_1px)] bg-[size:20px_20px] p-4"><div className="flex h-full items-end gap-2">{[35,60,45,78,54,86,68,92,74,98,62].map((h,i)=><motion.div key={i} initial={{height:0}} animate={{height:`${h}%`}} transition={{delay:.08+i*.035}} className="flex-1 rounded-t bg-gradient-to-t from-blue-600/30 to-cyan-300/60"/>)}</div></div></div>
+    <motion.div
+      style={{ y, opacity, scale }}
+      className={`absolute rounded-[24px] border border-white/[0.08] bg-[linear-gradient(145deg,rgba(8,14,24,.96),rgba(4,8,16,.98))] p-4 shadow-[0_25px_70px_rgba(0,0,0,.38)] backdrop-blur-xl ${className}`}
+    >
+      <div className="flex items-center gap-3">
+        <div className="rounded-xl border p-2.5" style={{ borderColor: `${accent}33`, background: `${accent}12` }}>{icon}</div>
+        <div>
+          <p className="font-mono text-[9px] uppercase tracking-[.18em] text-white/32">{kicker}</p>
+          <h3 className="mt-1 text-sm font-semibold leading-6 text-white/92 sm:text-[15px]">{title}</h3>
+        </div>
       </div>
+      {children}
     </motion.div>
   );
 }

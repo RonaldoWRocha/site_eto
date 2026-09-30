@@ -1,4 +1,4 @@
-import { ArrowRight, Braces, MessageCircle } from "lucide-react";
+import { ArrowRight, Braces, ChevronDown, MessageCircle, Mouse } from "lucide-react";
 import { OperationsMockup, TelemetryMockup } from "./Mockups";
 
 const whatsapp =
@@ -15,7 +15,10 @@ export function Hero() {
       <div className="container-page relative z-10 grid items-center gap-10 lg:grid-cols-[.98fr_1.02fr] lg:gap-12">
         <div className="max-w-3xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/[0.06] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[.15em] text-blue-200">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
             Sistemas • automação • integração
           </div>
 
@@ -44,6 +47,18 @@ export function Hero() {
               </div>
             ))}
           </div>
+
+          <a href="#build" className="mt-8 inline-flex w-fit items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-left transition hover:border-blue-400/25 hover:bg-blue-400/[0.04]">
+            <span className="relative flex h-10 w-7 items-start justify-center rounded-full border border-white/[0.16] bg-[#07101d] p-1.5">
+              <Mouse size={14} className="absolute left-1/2 top-2 -translate-x-1/2 text-white/55" />
+              <span className="mt-1.5 h-2 w-1 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.6)] animate-[scrollWheel_1.4s_ease-in-out_infinite]" />
+            </span>
+            <span>
+              <span className="block font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">scroll to explore</span>
+              <span className="mt-1 block text-sm text-white/55">Desça e veja as conexões puxando a experiência.</span>
+            </span>
+            <ChevronDown size={16} className="text-white/35" />
+          </a>
         </div>
 
         <div className="relative mx-auto w-full max-w-2xl lg:min-h-[500px]">
@@ -63,7 +78,9 @@ export function Hero() {
       <div className="container-page relative z-10 mt-9 lg:mt-10">
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-y border-white/[0.07] py-4 font-mono text-[10px] uppercase tracking-[.14em] text-white/35">
           <span className="text-white/60">Stack & integrações</span>
-          {["JavaScript", "Node.js", "Python", "n8n", "ADVPL", "PHP", "PostgreSQL", "Next.js", "Docker"].map((item) => <span key={item}>{item}</span>)}
+          {["JavaScript", "Node.js", "Python", "n8n", "ADVPL", "PHP", "PostgreSQL", "Next.js", "Docker"].map((item) => (
+            <span key={item}>{item}</span>
+          ))}
         </div>
       </div>
     </section>

@@ -24,7 +24,7 @@ export function CapabilityLab(){
     <div className="container-page relative">
       <div className="grid gap-8 lg:grid-cols-[.82fr_1.18fr] lg:items-end">
         <div><p className="eyebrow text-cyan-300">Capability lab / 02</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold leading-[.98] tracking-[-.055em] text-white sm:text-5xl lg:text-6xl">A stack não fica numa lista. <span className="text-gradient">Ela faz alguma coisa.</span></h2></div>
-        <p className="max-w-xl text-base leading-8 text-white/48 lg:justify-self-end">Escolha uma tecnologia e execute a demo. O objetivo deste site é ser parte do portfólio — não apenas um lugar onde eu escrevo sobre ele.</p>
+        <p className="max-w-xl text-base leading-8 text-white/48 lg:justify-self-end">Escolha uma tecnologia e execute a demo. A ideia aqui é mostrar código, lógica e interface funcionando — não só listar ferramentas em uma página.</p>
       </div>
 
       <div className="mt-12 grid overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#050a12] shadow-[0_40px_100px_rgba(0,0,0,.35)] lg:grid-cols-[250px_1fr]">

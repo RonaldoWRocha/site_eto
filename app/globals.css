@@ -65,3 +65,20 @@ img, svg, video, canvas { max-width: 100%; display: block; }
 
 @media (max-width:1024px){ .container-page{width:min(100% - 28px,1280px);} }
 @media (max-width:640px){ .container-page{width:min(100% - 20px,1280px);} .eyebrow{letter-spacing:.15em;font-size:.62rem;} .card-surface,.case-card{border-radius:1.1rem;} .primary-button,.outline-button{width:100%;} }
+
+
+@keyframes scrollWheel {
+  0% { transform: translateY(0); opacity: .35; }
+  35% { transform: translateY(8px); opacity: 1; }
+  70% { transform: translateY(10px); opacity: .2; }
+  100% { transform: translateY(0); opacity: .35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
