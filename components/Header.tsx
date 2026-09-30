@@ -26,7 +26,7 @@ export function Header() {
 
         <nav className="hidden items-center gap-7 text-sm text-muted lg:flex" aria-label="Navegação principal">
           {navItems.map(([label, href]) => (
-            <a key={label} href={href} className="transition-colors hover:text-white">
+            <a key={label} href={href} className="header-nav-link">
               {label}
             </a>
           ))}
@@ -36,7 +36,7 @@ export function Header() {
           Conversar sobre um projeto <ArrowUpRight size={16} />
         </a>
 
-        <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-white lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
+        <button type="button" className="menu-toggle inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-white lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>
@@ -45,9 +45,9 @@ export function Header() {
         <nav className="border-t border-white/10 bg-[#030711] px-5 py-4 lg:hidden" aria-label="Navegação mobile">
           <div className="container-page grid gap-1">
             {navItems.map(([label, href]) => (
-              <a key={label} href={href} className="py-3 text-muted" onClick={() => setOpen(false)}>{label}</a>
+              <a key={label} href={href} className="header-nav-link py-3 text-muted" onClick={() => setOpen(false)}>{label}</a>
             ))}
-            <a href={whatsapp} target="_blank" rel="noreferrer" className="mt-2 rounded-xl bg-techBlue px-4 py-3 text-center text-sm font-semibold text-white">Conversar sobre um projeto</a>
+            <a href={whatsapp} target="_blank" rel="noreferrer" className="primary-button mt-2 rounded-xl px-4 py-3 text-center text-sm font-semibold">Conversar sobre um projeto</a>
           </div>
         </nav>
       )}

@@ -69,9 +69,9 @@ export function OperationsMockup({ compact = false }: { compact?: boolean }) {
         <span className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[9px] uppercase tracking-[.1em] text-white/40">hoje</span>
       </div>
       <div className={`${compact ? "p-3 sm:p-4" : "p-4 sm:p-5"}`}>
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="operations-metrics grid grid-cols-3 gap-2 sm:gap-3">
           {[['Abastecimentos','24','+ 8,4%'],['Jornadas','18','12 ativas'],['Financeiro','R$ 42k','mês atual']].map(([label,value,note]) => (
-            <div key={label} className="rounded-xl border border-white/8 bg-white/[0.025] p-3">
+            <div key={label} className="min-w-0 rounded-xl border border-white/8 bg-white/[0.025] p-3">
               <p className="text-[9px] text-white/35 sm:text-[10px]">{label}</p>
               <strong className="mt-2 block text-sm text-white sm:text-lg">{value}</strong>
               <p className="mt-1 text-[8px] text-cyan-300/75 sm:text-[9px]">{note}</p>

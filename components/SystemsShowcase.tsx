@@ -1,115 +1,71 @@
-import { ArrowRight, DatabaseZap, Fuel, MapPinned, Route } from "lucide-react";
-import { Reveal } from "./Reveal";
-import { OperationsMockup, TelemetryMockup } from "./Mockups";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+import { ArrowUpRight, CheckCircle2, Crosshair, MapPinned, Printer, Truck } from "lucide-react";
 
 const cases = [
   {
-    index: "01",
-    title: "Gestão operacional para transportadora",
-    kicker: "Do Excel para uma operação centralizada",
-    description:
-      "Sistema desenvolvido para substituir controles espalhados em planilhas e concentrar rotinas críticas da empresa em uma única aplicação.",
-    bullets: ["Gestão de abastecimentos", "Financeiro e lançamentos", "Controle de jornadas", "Cadastros e operação diária"],
-    stack: "Next.js • Python • PostgreSQL • Docker",
-    icon: Route,
-    visual: "operations"
+    id: "leadflow", name: "LeadFlow", category: "Prospecção comercial", icon: Crosshair,
+    headline: "Da busca manual a uma base de leads escalável.",
+    problem: "A captação de leads era feita manualmente na internet e organizada em planilhas, consumindo tempo a cada nova pesquisa.",
+    contribution: "Criei o sistema do zero para buscar leads por categoria e região indicadas pelo usuário e organizar os contatos em uma base de dados.",
+    outcome: "Ganho de tempo na captação e uma base escalável no lugar do trabalho manual em planilhas.",
+    role: "Desenvolvimento do zero", features: ["Busca por categoria", "Filtro por região", "Base de leads"],
+    imageAlt: "LeadFlow: visão geral, pipeline comercial e lista de leads",
   },
   {
-    index: "02",
-    title: "Telemetria integrada à Trucks",
-    kicker: "Dados de rastreamento virando ferramenta de operação",
-    description:
-      "Camada de software criada para consumir a telemetria da Trucks e organizar a leitura da frota em uma experiência própria, mais direta para a equipe.",
-    bullets: ["Mapa e posição da frota", "Status dos veículos", "Motoristas e dados operacionais", "Integração com telemetria externa"],
-    stack: "Next.js • APIs • Integrações • Mapas",
-    icon: MapPinned,
-    visual: "telemetry"
+    id: "norte", name: "Telemetria Trucks para a Norte", category: "Integração e telemetria", icon: MapPinned,
+    headline: "Dados da frota disponíveis para a operação.",
+    problem: "O cliente precisava receber os dados da Trucks e apresentá-los em um painel próprio para acompanhar a frota.",
+    contribution: "Desenvolvi a base do painel e a integração funcional com a Trucks, apresentando localização dos veículos em tempo real, eventos acionados e resultados de viagem.",
+    outcome: "Integração em operação, com os dados da telemetria disponíveis em uma interface própria para consulta e acompanhamento.",
+    role: "Base do painel e integração Trucks", features: ["Localização em tempo real", "Eventos dos veículos", "Resultados de viagem"],
+    imageAlt: "Norte: mapa da frota e painel com dados dos veículos integrados à Trucks",
   },
   {
-    index: "03",
-    title: "Automações e integrações de processo",
-    kicker: "Quando o problema não pede outro sistema inteiro",
-    description:
-      "Fluxos que conectam ferramentas e eliminam trabalho manual: captura de dados, validações, notificações, APIs e rotinas assistidas por IA.",
-    bullets: ["Integrações entre sistemas", "Automação com n8n", "APIs e webhooks", "Fluxos com IA quando faz sentido"],
-    stack: "n8n • Node.js • Python • APIs • IA",
-    icon: DatabaseZap,
-    visual: "automation"
-  }
+    id: "studio-3d", name: "Gestão de estúdio de impressão 3D", category: "Gestão e produção", icon: Printer,
+    headline: "Dos materiais ao orçamento, uma gestão conectada.",
+    problem: "Um estúdio de impressão 3D precisava gerenciar seus materiais e a elaboração de orçamentos em um sistema próprio.",
+    contribution: "Criei do zero um sistema de gestão para o estúdio, abrangendo o controle dos materiais e os orçamentos de impressão 3D.",
+    outcome: "Materiais e orçamentos reunidos em uma ferramenta desenvolvida para a rotina do estúdio.",
+    role: "Desenvolvimento do zero", features: ["Gestão de materiais", "Orçamentos", "Rotina do estúdio"],
+    imageAlt: "DK Studio 3D: dashboard com pedidos, estoque e etapas de produção",
+  },
+  {
+    id: "transportadora", name: "Gestão de transportadora", category: "Gestão operacional e OCR", icon: Truck,
+    headline: "O histórico saiu das planilhas. A operação ganhou um sistema.",
+    problem: "Uma transportadora de pequeno porte registrava tudo no Excel. Para consultar dados antigos, era necessário procurar a planilha em que cada informação estava.",
+    contribution: "Criei o sistema do zero, centralizei os lançamentos e implementei OCR para agilizar a entrada de notas de manutenção e abastecimento.",
+    outcome: "Lançamentos e histórico centralizados, com leitura de notas por OCR para facilitar o registro das informações.",
+    role: "Desenvolvimento do zero", features: ["Histórico centralizado", "OCR de notas", "Manutenção e abastecimento"],
+    imageAlt: "Sistema de transportadora: painel de custos por placa, abastecimentos e resultados por veículo, com dados e identificação ocultados",
+  },
 ];
 
-function AutomationVisual() {
-  return (
-    <div className="tech-panel h-full min-h-[260px] p-5 sm:min-h-[310px] sm:p-7">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-        <div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">workflow</p><p className="mt-1 text-sm font-medium text-white">process.order.sync</p></div>
-        <span className="rounded-md border border-emerald-400/20 bg-emerald-400/[0.08] px-2 py-1 font-mono text-[9px] uppercase text-emerald-300">active</span>
-      </div>
-      <div className="mt-7 grid gap-3">
-        {[['01','Entrada recebida','Webhook'],['02','Validar dados','Rule engine'],['03','Atualizar sistema','API'],['04','Notificar equipe','Automação']].map(([n,title,type], index) => (
-          <div key={n} className="relative flex items-center gap-4 rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
-            {index < 3 ? <span className="absolute left-[29px] top-[100%] h-3 w-px bg-blue-400/40" /> : null}
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-blue-400/20 bg-blue-400/[0.08] font-mono text-[9px] text-blue-300">{n}</span>
-            <div className="min-w-0 flex-1"><p className="text-sm text-white/85">{title}</p><p className="mt-1 font-mono text-[9px] uppercase tracking-[.12em] text-white/30">{type}</p></div>
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+function screenshotFor(id: string) {
+  const filename = ["png", "jpg", "jpeg", "webp"].map(extension => `${id}.${extension}`)
+    .find(file => existsSync(path.join(process.cwd(), "public", "images", "cases", file)));
+  return filename ? `/images/cases/${filename}` : null;
 }
 
 export function SystemsShowcase() {
-  return (
-    <section id="projetos" className="section-border py-16 sm:py-20 lg:py-28">
-      <div className="container-page">
-        <Reveal className="grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
-          <div>
-            <p className="eyebrow text-techBlue">Cases selecionados</p>
-            <h2 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-white sm:text-5xl lg:text-6xl">
-              Software construído em cima de problema real.
-            </h2>
+  return <section id="projetos" className="real-cases">
+    <div className="real-cases-heading"><h2>Problemas reais.<br/>Software feito para resolver.</h2><p>Quatro projetos, contextos diferentes e uma preocupação em comum: transformar tarefas manuais e dados dispersos em ferramentas úteis para a operação.</p></div>
+    <div className="real-cases-grid">
+      {cases.map((item, index) => {
+        const Icon = item.icon;
+        const screenshot = screenshotFor(item.id);
+        const contact = `https://wa.me/5548998328004?text=${encodeURIComponent(`Olá, Éto! Vi o case ${item.name} no seu site e gostaria de conversar sobre um projeto parecido.`)}`;
+        return <article key={item.id} className="real-case">
+          <div className="real-case-top"><span>CASE / 0{index + 1}</span><span><Icon size={15}/>{item.category}</span></div>
+          {screenshot && <figure className="real-case-figure"><div className="real-case-image"><Image src={screenshot} alt={item.imageAlt} width={1920} height={920} sizes="(max-width: 900px) 90vw, 560px" unoptimized/></div><figcaption>Tela do sistema · dados sensíveis ocultados</figcaption></figure>}
+          <div className="real-case-body"><h3>{item.name}</h3><p className="real-case-headline">{item.headline}</p><span className="real-case-role"><CheckCircle2 size={14}/>{item.role}</span>
+            <dl><div><dt>O desafio</dt><dd>{item.problem}</dd></div><div><dt>O que desenvolvi</dt><dd>{item.contribution}</dd></div><div className="real-case-outcome"><dt>O resultado</dt><dd>{item.outcome}</dd></div></dl>
+            <ul className="real-case-features">{item.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+            <a className="real-case-contact" href={contact} target="_blank" rel="noreferrer">Tenho um desafio parecido <ArrowUpRight size={15}/></a>
           </div>
-          <p className="max-w-xl text-base leading-8 text-muted lg:justify-self-end">
-            Menos vitrine de ideia. Mais contexto, problema e solução — mostrando o tipo de transformação que eu consigo levar para dentro de uma operação.
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid gap-5 lg:mt-14">
-          {cases.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.title} delay={index * 0.05}>
-                <article className="case-card grid min-w-0 overflow-hidden lg:grid-cols-[.88fr_1.12fr]">
-                  <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] uppercase tracking-[.18em] text-blue-300">case / {item.index}</span>
-                      <Icon size={21} className="text-white/35" />
-                    </div>
-                    <p className="mt-10 font-mono text-[10px] uppercase tracking-[.15em] text-white/35">{item.kicker}</p>
-                    <h3 className="mt-3 max-w-xl text-3xl font-semibold tracking-[-.035em] text-white sm:text-4xl">{item.title}</h3>
-                    <p className="mt-5 max-w-xl text-sm leading-7 text-white/52 sm:text-base sm:leading-8">{item.description}</p>
-                    <div className="mt-7 grid gap-2 sm:grid-cols-2">
-                      {item.bullets.map((bullet) => <span key={bullet} className="flex items-center gap-2 text-sm text-white/68"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300/80" />{bullet}</span>)}
-                    </div>
-                    <p className="mt-8 border-t border-white/[0.07] pt-5 font-mono text-[10px] uppercase tracking-[.13em] text-white/30">{item.stack}</p>
-                  </div>
-                  <div className="border-t border-white/[0.07] bg-[#040913] p-4 sm:p-6 lg:border-l lg:border-t-0 lg:p-8">
-                    {item.visual === "operations" ? <OperationsMockup /> : item.visual === "telemetry" ? <TelemetryMockup /> : <AutomationVisual />}
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <Reveal className="mt-6">
-          <a href="#contato" className="group flex flex-col gap-5 rounded-2xl border border-blue-400/15 bg-blue-400/[0.035] p-6 transition hover:border-blue-400/30 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-blue-300">próximo case</p><h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">Sua empresa ainda opera partes importantes na planilha?</h3></div>
-            <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-blue-300 transition group-hover:text-white">Vamos mapear isso <ArrowRight size={16} /></span>
-          </a>
-        </Reveal>
-      </div>
-    </section>
-  );
+        </article>;
+      })}
+    </div>
+  </section>;
 }
