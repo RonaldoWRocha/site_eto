@@ -23,6 +23,7 @@ export function FloatingNavigation() {
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    if (!open) return;
     let frame = 0;
     const update = () => {
       let current = "#inicio";
@@ -37,7 +38,7 @@ export function FloatingNavigation() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

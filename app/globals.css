@@ -699,3 +699,38 @@ a:focus-visible, button:focus-visible { outline-color: #b9a4ff; }
 .terminal-line {
   background: linear-gradient(to bottom, #9484ff, #52c9ac);
 }
+
+/* Keep desktop composition on small screens, with bounded paint costs. */
+.page-circuit .circuit-glow { filter: none; stroke-width: 9px; opacity: .22; }
+.page-circuit .circuit-light { filter: none; stroke-width: 2.8px; }
+.page-circuit .circuit-tip { filter: none; }
+.flow-section.flow-pulling { will-change: transform; }
+.floating-panel { backdrop-filter: none; }
+@media (max-width: 760px) {
+  .flow-page { padding-inline: 18px; }
+  .flow-section::before { top: -4px; }
+  .flow-section::after { bottom: -4px; }
+  footer { text-align: center; }
+  footer .container-page { justify-items: center; }
+  footer .container-page > div { justify-items: center; }
+  footer .container-page img { margin-inline: auto; }
+  footer nav { justify-items: center; }
+  footer .container-page a { justify-content: center; }
+  footer .border-t .container-page { align-items: center; justify-content: center; }
+  header { backdrop-filter: none !important; background: #030711f5 !important; }
+}
+@media (max-width: 640px) {
+  .floating-socials { position: static; display: block; width: auto; }
+  .floating-social {
+    position: absolute;
+    right: calc(var(--toggle-size) / 2 - 23px + var(--social-x));
+    bottom: calc(var(--toggle-size) / 2 - 23px + var(--social-y));
+    transform: translate(var(--social-x), var(--social-y)) scale(.35);
+  }
+  .is-open .floating-social { transform: translate(0, 0) scale(1); }
+  .floating-panel {
+    bottom: 216px;
+    width: min(292px, calc(100vw - 32px));
+    max-height: calc(100dvh - 264px - env(safe-area-inset-bottom));
+  }
+}

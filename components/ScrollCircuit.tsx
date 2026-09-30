@@ -33,39 +33,41 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
         const path = document.createElementNS(namespace, "path");
         path.setAttribute("class", className);
         path.style.stroke = `url(#${gradient.id})`;
+        path.setAttribute("pathLength", "1");
         layer.appendChild(path);
         return path;
       });
-      return { gradient, paths };
+      return { gradient, paths, geometry: "", samples: [] as { x: number; y: number; length: number }[], total: 1, drawn: -1 };
     });
     const tip = drawing.querySelector<SVGCircleElement>(".circuit-tip")!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lanes = [.48, .44, .49, .44, .40, .43, .48];
+    const mobileLanes = [.58, .38, .60, .40, .60, .40, .58];
+    const markers = sections.map(section => section.querySelector(".flow-marker"));
+    const previousState = sections.map(() => "");
+    let mobile = false;
     let layout: { top: number; height: number; x: number }[] = [];
     const started: (number | null)[] = sections.map((_, i) => i === 0 ? -Infinity : null);
     let frame = 0;
 
     const measure = () => {
-      const mobile = root.clientWidth <= 760;
+      mobile = root.clientWidth <= 760;
       layout = sections.map((section, i) => ({
         top: section.offsetTop,
         height: section.offsetHeight,
-        x: mobile ? section.offsetLeft - 13 : section.offsetLeft + section.offsetWidth * lanes[i],
+        x: section.offsetLeft + section.offsetWidth * (mobile ? mobileLanes[i] : lanes[i]),
       }));
       drawing.setAttribute("width", String(root.clientWidth));
       drawing.setAttribute("height", String(root.offsetHeight));
-      const bloom = drawing.querySelector("filter")!;
-      bloom.setAttribute("width", String(root.clientWidth + 100));
-      bloom.setAttribute("height", String(root.offsetHeight + 100));
-      paint();
+      sections.forEach((section, i) => section.style.setProperty("--socket-x", `${layout[i].x - section.offsetLeft}px`));
+      schedule();
     };
 
     const paint = () => {
-      cancelAnimationFrame(frame);
+      frame = 0;
       const now = performance.now();
       const rootTop = root.getBoundingClientRect().top;
       const reach = window.innerHeight * .76 - rootTop;
-      const mobile = root.clientWidth <= 760;
       const distance = mobile ? 76 : 116;
       let animating = false;
       let active = -1;
@@ -80,14 +82,17 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
         const pull = distance * (1 - progress) ** 3;
         if (elapsed >= 0 && elapsed < 1120) { animating = true; active = i; }
         const section = sections[i];
+        const state = `${pull.toFixed(2)}:${elapsed >= 350}:${progress === 1}:${elapsed >= 1120 && reach >= item.top + item.height}`;
+        if (state !== previousState[i]) {
+        previousState[i] = state;
         section.style.setProperty("--section-pull", `${pull.toFixed(2)}px`);
-        section.style.setProperty("--section-blur", `${((mobile ? 5 : 8) * (1 - progress) ** 2).toFixed(2)}px`);
-        section.style.setProperty("--socket-x", `${item.x - section.offsetLeft}px`);
+        section.style.setProperty("--section-blur", `${((mobile ? 2 : 4) * (1 - progress) ** 2).toFixed(2)}px`);
         section.classList.toggle("flow-connected", elapsed >= 350);
         section.classList.toggle("flow-settled", progress === 1);
         section.classList.toggle("flow-pulling", elapsed >= 350 && elapsed < 1120);
         section.classList.toggle("flow-output-connected", elapsed >= 1120 && reach >= item.top + item.height);
-        section.querySelector(".flow-marker")?.classList.toggle("is-powered", elapsed >= 350);
+        markers[i]?.classList.toggle("is-powered", elapsed >= 350);
+        }
         return { ...item, top: item.top + pull };
       });
       if (!points.length) return;
@@ -112,39 +117,57 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
         const startX = previous ? previous.x : point.x;
         const endY = Math.max(startY + 1, point.top);
         const middle = (startY + endY) / 2;
-        const { gradient, paths } = segments[index];
+        const segment = segments[index];
+        const { gradient, paths } = segment;
         // Each independent curve owns its full purple-to-green range.
+        const d = `M ${startX} ${startY} C ${startX} ${middle}, ${point.x} ${middle}, ${point.x} ${endY}`;
+        if (segment.geometry !== d) {
+        segment.geometry = d;
         gradient.setAttribute("y1", String(startY));
         gradient.setAttribute("y2", String(endY));
-        const d = `M ${startX} ${startY} C ${startX} ${middle}, ${point.x} ${middle}, ${point.x} ${endY}`;
         paths.forEach(path => path.setAttribute("d", d));
-        const light = paths[2];
-        const total = light.getTotalLength();
-        let low = lightReach >= endY ? total : 0;
-        if (lightReach > startY && lightReach < endY) {
-          let high = total;
-          for (let i = 0; i < 17; i++) {
-            const mid = (low + high) / 2;
-            if (light.getPointAtLength(mid).y < lightReach) low = mid;
-            else high = mid;
+        // Sample the cubic in JS once per geometry change; no synchronous SVG reads.
+        segment.samples = [];
+        let length = 0;
+        for (let sample = 0; sample <= 32; sample++) {
+          const t = sample / 32, u = 1 - t;
+          const x = u*u*u*startX + 3*u*u*t*startX + 3*u*t*t*point.x + t*t*t*point.x;
+          const y = u*u*u*startY + 3*u*u*t*middle + 3*u*t*t*middle + t*t*t*endY;
+          const last = segment.samples[sample - 1];
+          if (last) length += Math.hypot(x - last.x, y - last.y);
+          segment.samples.push({ x, y, length });
+        }
+        segment.total = Math.max(1, length);
+        }
+        let drawn = lightReach >= endY ? 1 : 0;
+        let head = segment.samples[0];
+        if (lightReach >= startY && lightReach <= endY) {
+          for (let sample = 1; sample < segment.samples.length; sample++) {
+            const next = segment.samples[sample], previous = segment.samples[sample - 1];
+            if (next.y < lightReach) continue;
+            const ratio = (lightReach - previous.y) / Math.max(.001, next.y - previous.y);
+            head = { x: previous.x + (next.x - previous.x) * ratio, y: lightReach, length: previous.length + (next.length - previous.length) * ratio };
+            drawn = head.length / segment.total;
+            break;
           }
         }
+        if (segment.drawn !== drawn) {
+        segment.drawn = drawn;
         for (const path of paths.slice(1)) {
-          path.style.strokeDasharray = `${total}`;
-          path.style.strokeDashoffset = `${total - low}`;
+          path.style.strokeDasharray = "1";
+          path.style.strokeDashoffset = `${1 - drawn}`;
+        }
         }
         if (lightReach >= startY && lightReach <= endY) {
-          const head = light.getPointAtLength(low);
           tip.setAttribute("cx", String(head.x));
           tip.setAttribute("cy", String(head.y));
           tip.style.opacity = "1";
         }
       });
-      if (animating) frame = requestAnimationFrame(paint);
+      if (animating && !document.hidden) frame = requestAnimationFrame(paint);
     };
     const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(paint);
+      if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
     };
     const observer = new ResizeObserver(measure);
     sections.forEach(section => observer.observe(section));
@@ -152,6 +175,7 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
     reduced.addEventListener("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
     root.classList.add("circuit-ready");
     measure();
     return () => {
@@ -160,6 +184,7 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
       reduced.removeEventListener("change", schedule);
+      document.removeEventListener("visibilitychange", schedule);
       root.classList.remove("circuit-ready");
       segments.forEach(({ gradient, paths }) => { gradient.remove(); paths.forEach(path => path.remove()); });
       sections.forEach(section => {
