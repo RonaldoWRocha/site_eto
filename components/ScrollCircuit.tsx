@@ -59,7 +59,13 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
       }));
       drawing.setAttribute("width", String(root.clientWidth));
       drawing.setAttribute("height", String(root.offsetHeight));
-      sections.forEach((section, i) => section.style.setProperty("--socket-x", `${layout[i].x - section.offsetLeft}px`));
+      sections.forEach((section, i) => {
+        // Absolute sockets use the padding box; SVG coordinates use the outer box.
+        const border = getComputedStyle(section);
+        section.style.setProperty("--socket-x", `${layout[i].x - section.offsetLeft - section.clientLeft}px`);
+        section.style.setProperty("--socket-top", `${-section.clientTop}px`);
+        section.style.setProperty("--socket-bottom", `${-parseFloat(border.borderBottomWidth)}px`);
+      });
       schedule();
     };
 
@@ -190,6 +196,9 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
       sections.forEach(section => {
         section.style.removeProperty("--section-pull");
         section.style.removeProperty("--section-blur");
+        section.style.removeProperty("--socket-x");
+        section.style.removeProperty("--socket-top");
+        section.style.removeProperty("--socket-bottom");
       });
     };
   }, [container, circuitId]);

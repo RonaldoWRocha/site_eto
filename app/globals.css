@@ -217,17 +217,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #88daff;outline-offset:5p
   content: '';
   position: absolute;
   left: var(--socket-x, 46%);
+  transform: translateX(-50%);
   width: 7px;
   height: 7px;
-  margin-left: -3.5px;
+  margin-left: 0;
   border: 1px solid #426582;
   border-radius: 50%;
   background: #091321;
   z-index: 5;
   pointer-events: none;
 }
-.flow-section::before { top: -4px; }
-.flow-section::after { bottom: -4px; }
+.flow-section::before { top: var(--socket-top, 0px); transform: translate(-50%, -50%); }
+.flow-section::after { bottom: var(--socket-bottom, 0px); transform: translate(-50%, 50%); }
 .flow-section.flow-connected::before,
 .flow-section.flow-output-connected::after {
   background: #b9edff;
@@ -258,9 +259,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #88daff;outline-offset:5p
 @media (max-width: 760px) {
   .flow-page { --circuit-gap: 92px; }
   .flow-section::before,
-  .flow-section::after { width: 5px; height: 5px; margin-left: -2.5px; }
-  .flow-section::before { top: 0; }
-  .flow-section::after { bottom: 0; }
+  .flow-section::after { width: 5px; height: 5px; margin-left: 0; }
+  .flow-section::before { top: var(--socket-top, 0px); }
+  .flow-section::after { bottom: var(--socket-bottom, 0px); }
   .flow-label { left: 0 !important; }
   .flow-marker { width: 25px; height: 25px; }
 }
@@ -708,8 +709,8 @@ a:focus-visible, button:focus-visible { outline-color: #b9a4ff; }
 .floating-panel { backdrop-filter: none; }
 @media (max-width: 760px) {
   .flow-page { padding-inline: 18px; }
-  .flow-section::before { top: -4px; }
-  .flow-section::after { bottom: -4px; }
+  .flow-section::before { top: var(--socket-top, 0px); transform: translate(-50%, -50%); }
+  .flow-section::after { bottom: var(--socket-bottom, 0px); transform: translate(-50%, 50%); }
   footer { text-align: center; }
   footer .container-page { justify-items: center; }
   footer .container-page > div { justify-items: center; }
