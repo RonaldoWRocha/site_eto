@@ -48,6 +48,9 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
     let mobile = false;
     let layout: { top: number; height: number; x: number }[] = [];
     const started: (number | null)[] = sections.map((_, i) => i === 0 ? -Infinity : null);
+    const elapsedBySection = sections.map((_, i) => i === 0 ? Infinity : -1);
+    let previousReach: number | null = null;
+    let retreating = false;
     let frame = 0;
 
     const measure = () => {
@@ -75,18 +78,29 @@ export function ScrollCircuit({ container }: { container: RefObject<HTMLElement 
       const rootTop = root.getBoundingClientRect().top;
       const reach = window.innerHeight * .76 - rootTop;
       const distance = mobile ? 76 : 116;
+      if (previousReach !== null && Math.abs(reach - previousReach) > .5) {
+        retreating = reach < previousReach;
+      }
+      previousReach = reach;
       let animating = false;
       let active = -1;
       const points = layout.map((item, i) => {
         // Charge the gap, latch onto the socket, then reel in the panel.
         // The short sequence keeps running when the visitor pauses scrolling.
         const previousDone = i === 0 || (started[i - 1] !== null && now - started[i - 1]! >= 1120);
-        if (reduced.matches || item.top + rootTop < 100) started[i] = -Infinity;
-        else if (started[i] === null && previousDone && reach >= item.top - 100) started[i] = now;
+        if (reduced.matches || i === 0 || item.top + rootTop < 100) started[i] = -Infinity;
+        else if (retreating) {
+          // Undo the same charge and pull as the section falls below the scroll frontier.
+          // Keep its timeline frozen when upward scrolling pauses.
+          const reverseProgress = Math.max(0, Math.min(1, (reach - (item.top - 100)) / 180));
+          const reversedElapsed = Math.min(elapsedBySection[i], reverseProgress * 1120);
+          started[i] = reversedElapsed <= 0 ? null : now - reversedElapsed;
+        } else if (started[i] === null && previousDone && reach >= item.top - 100) started[i] = now;
         const elapsed = started[i] === null ? -1 : now - started[i]!;
+        elapsedBySection[i] = elapsed;
         const progress = Math.max(0, Math.min(1, (elapsed - 470) / 650));
         const pull = distance * (1 - progress) ** 3;
-        if (elapsed >= 0 && elapsed < 1120) { animating = true; active = i; }
+        if (elapsed >= 0 && elapsed < 1120) { animating = !retreating; active = i; }
         const section = sections[i];
         const state = `${pull.toFixed(2)}:${elapsed >= 350}:${progress === 1}:${elapsed >= 1120 && reach >= item.top + item.height}`;
         if (state !== previousState[i]) {
